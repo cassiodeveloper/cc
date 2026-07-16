@@ -1,66 +1,536 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>Codes & Consequences</title>
 	<meta charset="utf-8" />
-	<meta http-equiv="X-UA-Compatible" content="ie=edge" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<meta name="description" content="Codes & Consequences is a strategic board game that teaches secure software development, DevSecOps, and cybersecurity through real-world challenges." />
-	<meta name="keywords" content="secure software development game, application security board game, DevSecOps game, cybersecurity education game, software engineering board game, security awareness training, tabletop security game, gamified cybersecurity training, threat modeling game, agile software development game, secure coding game, OWASP board game, educational security game, infosec tabletop game, security champions training game, codes and consequences game, software security simulation, SDLC board game, cyber threats game, IT security strategy game" />
-	<meta name="author" content="Cássio B. Pereira" />
-	<meta name="robots" content="index" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Codes &amp; Consequences | The Application Security Board Game</title>
+	<meta name="description" content="Codes &amp; Consequences is a board game that teaches Application Security, DevSecOps and secure software development through strategy, collaboration and real-world decisions." />
+	<meta name="keywords" content="Application Security board game, AppSec board game, DevSecOps game, secure software development training, cybersecurity board game, security awareness game, Security Champions training, AppSec workshop, DevSecOps workshop, secure coding game, cybersecurity serious game, software security training, threat modeling game, security culture workshop, Application Security education" />
+	<meta name="author" content="Cássio Batista Pereira" />
+	<meta name="robots" content="index, follow" />
+	<meta name="theme-color" content="#0A0A09" />
+	<link rel="canonical" href="https://codesandconsequences.com/" />
+	<link rel="alternate" hreflang="en" href="https://codesandconsequences.com/" />
+	<link rel="alternate" hreflang="pt-BR" href="https://codesandconsequences.com/?lang=pt" />
+	<link rel="alternate" hreflang="x-default" href="https://codesandconsequences.com/" />
 
-	<meta property="og:title" content="Codes & Consequences" />
-	<meta property="og:url" content="http://codesandconsequences.com" />
-	<meta property="og:description" content="Codes & Consequences is a strategic board game that teaches secure software development, DevSecOps, and cybersecurity through real-world challenges." />
-	<meta property="og:image" content="http://codesandconsequences.com/img/logo.png" />
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="Codes &amp; Consequences" />
+	<meta property="og:title" content="Codes &amp; Consequences | The Application Security Board Game" />
+	<meta property="og:url" content="https://codesandconsequences.com/" />
+	<meta property="og:description" content="A board game that turns secure software development into a practical experience of strategy, risk and collaboration. Every decision has consequences." />
+	<meta property="og:image" content="https://codesandconsequences.com/img/og-image.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:locale:alternate" content="pt_BR" />
 
-	<link rel="icon" type="image/x-icon" href="/img/favicon.ico">
-	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" />
-	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;700&display=swap" rel="stylesheet" />
-	<link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet" />
-	<link rel="stylesheet" href="css/bootstrap.min.css" />
-	<link rel="stylesheet" href="css/styles.css" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:site" content="@codesnconseqs" />
+	<meta name="twitter:creator" content="@codesnconseqs" />
+	<meta name="twitter:title" content="Codes &amp; Consequences | The Application Security Board Game" />
+	<meta name="twitter:description" content="A board game that turns secure software development into a practical experience of strategy, risk and collaboration. Every decision has consequences." />
+	<meta name="twitter:image" content="https://codesandconsequences.com/img/og-image.png" />
+
+	<link rel="icon" type="image/x-icon" href="/img/favicon.ico" />
+	<link rel="apple-touch-icon" href="/img/logo.png" />
+	<link rel="manifest" href="/manifest.webmanifest" />
+
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto+Slab:wght@700;800&display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href="css/site.css" />
+
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@graph": [
+			{
+				"@type": "Game",
+				"@id": "https://codesandconsequences.com/#game",
+				"name": "Codes & Consequences",
+				"alternateName": "C&C",
+				"url": "https://codesandconsequences.com/",
+				"image": "https://codesandconsequences.com/img/og-image.png",
+				"description": "A board game that teaches Application Security, DevSecOps and secure software development through strategy, collaboration and real-world decisions.",
+				"genre": ["Serious game", "Educational board game", "Simulation"],
+				"gamePlatform": "Tabletop",
+				"inLanguage": ["en", "pt-BR"],
+				"sameAs": [
+					"https://x.com/codesnconseqs",
+					"https://instagram.com/codesandconsequences"
+				],
+				"audience": {
+					"@type": "Audience",
+					"audienceType": "Software development teams, Application Security teams, DevSecOps teams, Security Champions, students"
+				},
+				"author": { "@id": "https://codesandconsequences.com/#creator" },
+				"creator": { "@id": "https://codesandconsequences.com/#creator" }
+			},
+			{
+				"@type": "Person",
+				"@id": "https://codesandconsequences.com/#creator",
+				"name": "Cássio Batista Pereira",
+				"alternateName": "cassiodeveloper",
+				"jobTitle": "Application Security Specialist",
+				"url": "https://cassiodeveloper.com.br/en",
+				"knowsAbout": ["Application Security", "Secure Software Development", "DevSecOps", "Threat Modeling", "Security Champions", "Vulnerability Management"]
+			},
+			{
+				"@type": "WebSite",
+				"@id": "https://codesandconsequences.com/#website",
+				"url": "https://codesandconsequences.com/",
+				"name": "Codes & Consequences",
+				"inLanguage": "en",
+				"publisher": { "@id": "https://codesandconsequences.com/#creator" }
+			},
+			{
+				"@type": "FAQPage",
+				"@id": "https://codesandconsequences.com/#faq",
+				"mainEntity": [
+					{
+						"@type": "Question",
+						"name": "Is Codes & Consequences a technical game?",
+						"acceptedAnswer": { "@type": "Answer", "text": "The game covers technical and strategic decisions, but participants do not need to be security experts." }
+					},
+					{
+						"@type": "Question",
+						"name": "Who can play?",
+						"acceptedAnswer": { "@type": "Answer", "text": "Developers, security professionals, architects, Product Owners, managers, students and other technology professionals." }
+					},
+					{
+						"@type": "Question",
+						"name": "How many people can participate?",
+						"acceptedAnswer": { "@type": "Answer", "text": "The format varies according to the workshop, event or game configuration. Contact us for details." }
+					},
+					{
+						"@type": "Question",
+						"name": "How long does a session take?",
+						"acceptedAnswer": { "@type": "Answer", "text": "Duration varies with the number of participants, the depth of discussion and the format selected. Contact us for details." }
+					},
+					{
+						"@type": "Question",
+						"name": "Can the game be used in corporate training?",
+						"acceptedAnswer": { "@type": "Answer", "text": "Yes. It suits workshops, internal security programs, Security Champions initiatives and secure development training." }
+					},
+					{
+						"@type": "Question",
+						"name": "Can it be used at events?",
+						"acceptedAnswer": { "@type": "Answer", "text": "Yes. It can be offered as a workshop, competition, village activity or interactive session." }
+					},
+					{
+						"@type": "Question",
+						"name": "Is the game available for licensing?",
+						"acceptedAnswer": { "@type": "Answer", "text": "Licensing and subscription models may be offered to companies and partners. Talk to us about licensing." }
+					},
+					{
+						"@type": "Question",
+						"name": "Is the game customizable?",
+						"acceptedAnswer": { "@type": "Answer", "text": "Sessions and facilitation may be adapted to different audiences and business contexts." }
+					}
+				]
+			}
+		]
+	}
+	</script>
+
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-6Y0SSLFHJB"></script>
 	<script>
 		window.dataLayer = window.dataLayer || [];
 		function gtag(){dataLayer.push(arguments);}
 		gtag('js', new Date());
-
 		gtag('config', 'G-6Y0SSLFHJB');
-	</script>	
+	</script>
 </head>
-<body class="coming-soon-template">
-	<section class="container-fluid">
-		<div class="row">
-			<div class="container">
-				<div class="row">
-					<div class="col-md-4 col-md-offset-4 col-lg-4 text-center logo">
-						<img class="img-responsive" src="img/logo-ww.png" alt="Codes & Consequences" title="Codes & Consequences" />
-					</div>
+<body>
+	<a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+	<header class="nav" id="nav">
+		<div class="wrap nav__inner">
+			<a class="nav__brand" href="#top" aria-label="Codes &amp; Consequences — home">
+				<img src="img/mark.png" alt="" width="681" height="427" />
+				<span class="nav__wordmark" aria-hidden="true">Codes &amp; <em>Consequences</em></span>
+			</a>
+
+			<nav class="nav__links" aria-label="Primary">
+				<a href="#game" data-i18n="nav.game">The Game</a>
+				<a href="#decisions" data-i18n="nav.decisions">Decisions</a>
+				<a href="#learn" data-i18n="nav.learn">What Teams Learn</a>
+				<a href="#audience" data-i18n="nav.audience">Who It's For</a>
+				<a href="#usecases" data-i18n="nav.usecases">Use Cases</a>
+				<a href="#creator" data-i18n="nav.creator">Creator</a>
+				<a href="#faq" data-i18n="nav.faq">FAQ</a>
+			</nav>
+
+			<div class="nav__actions">
+				<div class="lang" role="group" aria-label="Language">
+					<button type="button" class="lang__btn is-active" data-lang="en" aria-pressed="true">EN</button>
+					<span class="lang__sep" aria-hidden="true">/</span>
+					<button type="button" class="lang__btn" data-lang="pt" aria-pressed="false">PT-BR</button>
 				</div>
-				<div class="row">
-				    <div class="col-xs-12 col-md-12 col-lg-12 text-center coming-soon">
-				        <h1><strong>Coming soon... Our project is currently under construction.</strong></h1>
-				        <p>You can follow us on social media to know more about the project.</p>
-				    </div>
-				</div>
+				<a class="btn btn--sm" href="#contact" data-cta="nav_primary" data-i18n="nav.cta">Bring C&amp;C to your team</a>
+				<button type="button" class="nav__toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+					<span></span><span></span><span></span>
+				</button>
 			</div>
 		</div>
-	</section>
-	<div id="copyright">
-		<ul class="list-inline">
-			<li>
-				<a target="_blank" href="https://x.com" title="Twitter"><i class="fa fa-lg fa-twitter"></i></a>
-			</li>
-			<li>
-				<a target="_blank" href="https://instagram.com" title="Instagram"><i class="fa fa-lg fa-instagram"></i></a>
-			</li>
-			<li>
-				Project by <a href="https://cassiodeveloper.com.br/en" target="_blank">Cássio B. Pereira a.k.a. @cassiodeveloper</a>
-			</li>
-		</ul>		
-	</div>
-	<script src="js/scripts.js"></script>
+	</header>
+
+	<main id="main">
+		<!-- ── Hero ─────────────────────────────────────────────── -->
+		<section class="hero" id="top">
+			<div class="hero__grid" aria-hidden="true"></div>
+			<div class="wrap hero__inner">
+				<div class="hero__copy">
+					<p class="kicker" data-i18n="hero.kicker">Serious game · Application Security · DevSecOps</p>
+					<h1 class="hero__h1">
+						<span data-i18n="hero.h1a">Every decision has</span>
+						<em data-i18n="hero.h1b">consequences.</em>
+					</h1>
+					<p class="lede" data-i18n="hero.lede">Codes &amp; Consequences is a board game that turns secure software development into a practical experience of strategy, risk and collaboration.</p>
+					<div class="hero__cta">
+						<a class="btn" href="#contact" data-cta="hero_primary" data-i18n="hero.cta1">Bring C&amp;C to your team</a>
+						<a class="btn btn--ghost" href="#creator" data-cta="hero_secondary" data-i18n="hero.cta2">Talk to the creator</a>
+					</div>
+					<p class="hero__note" data-i18n="hero.note">Sessions, workshops and licensing are arranged directly. Ask about availability.</p>
+				</div>
+
+				<div class="hero__art" aria-hidden="true">
+					<div class="fan">
+						<div class="card card--req"><span class="card__tag" data-i18n="hero.card1">Requirement</span><span class="card__mark">?</span></div>
+						<div class="card card--thr"><span class="card__tag" data-i18n="hero.card2">Threat</span><span class="card__mark">!</span></div>
+						<div class="card card--sur"><span class="card__tag" data-i18n="hero.card3">Surprise</span><span class="card__mark">&#8264;</span></div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ── The Game ─────────────────────────────────────────── -->
+		<section class="sec" id="game">
+			<div class="wrap sec__split">
+				<div class="sec__head">
+					<p class="kicker" data-i18n="game.kicker">The Game</p>
+					<h2 data-i18n="game.h2">Your team knows the theory. Let them face the consequences.</h2>
+				</div>
+				<div class="sec__body prose">
+					<p data-i18n="game.p1">C&amp;C simulates the development of a digital product inside a company. Teams have to ship a system while balancing delivery speed, security investment, business requirements, architecture, quality, cost and risk.</p>
+					<p data-i18n="game.p2">Save on security and you may ship faster — and inherit vulnerabilities, incidents and lost trust. Over-invest in controls without business context and you may protect a product that arrives too late to matter.</p>
+					<p class="pull" data-i18n="game.pull">There is no perfect line. That is the point.</p>
+					<p data-i18n="game.p3">Security does not happen in isolation. It is decided in architecture, in requirements, in deadlines, in budgets and in the conversations a team either has or avoids.</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- ── Your Mission ─────────────────────────────────────── -->
+		<section class="sec sec--alt" id="mission">
+			<div class="wrap sec__split">
+				<div class="sec__head">
+					<p class="kicker" data-i18n="mission.kicker">Your Mission</p>
+					<h2 data-i18n="mission.h2">Build a hospital management system. Don't break the hospital.</h2>
+				</div>
+				<div class="sec__body prose">
+					<p data-i18n="mission.p1">Players take responsibility for a digital product in healthcare — web and mobile applications, APIs, patient data, authentication, integrations, administrative features and the infrastructure underneath.</p>
+					<p data-i18n="mission.p2">The setting raises the stakes. Consequences do not land on a scoreboard; they land on people.</p>
+					<ul class="stakes">
+						<li data-i18n="mission.s1">Patient privacy</li>
+						<li data-i18n="mission.s2">Data integrity</li>
+						<li data-i18n="mission.s3">Service availability</li>
+						<li data-i18n="mission.s4">Hospital operations</li>
+						<li data-i18n="mission.s5">User trust</li>
+						<li data-i18n="mission.s6">Business continuity</li>
+					</ul>
+					<p data-i18n="mission.p3">You are not collecting points. You are building a system that has to work, ship, and stay safe — without running the company into the ground or losing the client along the way.</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- ── Decisions ────────────────────────────────────────── -->
+		<section class="sec" id="decisions">
+			<div class="wrap">
+				<div class="sec__intro">
+					<p class="kicker" data-i18n="dec.kicker">Decisions</p>
+					<h2 class="h2--big" data-i18n="dec.h2">Security is easy when time and money are unlimited. Here, they are not.</h2>
+				</div>
+				<ul class="dilemmas">
+					<li><span class="dilemmas__n" aria-hidden="true">01</span><p data-i18n="dec.d1">Release now, or fix the vulnerability?</p></li>
+					<li><span class="dilemmas__n" aria-hidden="true">02</span><p data-i18n="dec.d2">Invest in security, or build another feature?</p></li>
+					<li><span class="dilemmas__n" aria-hidden="true">03</span><p data-i18n="dec.d3">Accept the risk, or delay the product?</p></li>
+					<li><span class="dilemmas__n" aria-hidden="true">04</span><p data-i18n="dec.d4">Protect the architecture, or reduce costs?</p></li>
+					<li><span class="dilemmas__n" aria-hidden="true">05</span><p data-i18n="dec.d5">Inform the client, or contain the incident quietly?</p></li>
+					<li><span class="dilemmas__n" aria-hidden="true">06</span><p data-i18n="dec.d6">What would your team sacrifice to meet the deadline?</p></li>
+				</ul>
+				<p class="dilemmas__foot" data-i18n="dec.foot">Every answer costs something. The table finds out how much.</p>
+			</div>
+		</section>
+
+		<!-- ── Inside the Game ──────────────────────────────────── -->
+		<section class="sec sec--alt" id="inside">
+			<div class="wrap">
+				<div class="sec__intro">
+					<p class="kicker" data-i18n="ins.kicker">Inside the Game</p>
+					<h2 class="h2--big" data-i18n="ins.h2">One product. Limited resources. Countless consequences.</h2>
+				</div>
+				<div class="grid grid--4">
+					<article class="tile">
+						<h3 data-i18n="ins.t1h">Requirement cards</h3>
+						<p data-i18n="ins.t1p">Functional, non-functional, security, architectural, regulatory and operational demands — all competing for the same budget.</p>
+					</article>
+					<article class="tile">
+						<h3 data-i18n="ins.t2h">Threat cards</h3>
+						<p data-i18n="ins.t2p">Credential theft, data leaks, broken authentication, exposed APIs, vulnerable dependencies, supply chain attacks, insider threat, ransomware.</p>
+					</article>
+					<article class="tile">
+						<h3 data-i18n="ins.t3h">Surprise cards</h3>
+						<p data-i18n="ins.t3p">Budget cuts, shifting priorities, a key person leaving, an audit, a vendor failure, a production incident, a critical vulnerability found late.</p>
+					</article>
+					<article class="tile">
+						<h3 data-i18n="ins.t4h">Security investments</h3>
+						<p data-i18n="ins.t4p">Threat modeling, code review, SAST, DAST, SCA, secrets management, logging, hardening, API security, training, Security Champions, incident response.</p>
+					</article>
+				</div>
+				<p class="veil">
+					<span data-i18n="ins.veil">The board, the rules and the full decks are revealed at the table.</span>
+					<a href="#contact" data-cta="inside_reveal" data-i18n="ins.veilcta">Ask about a session →</a>
+				</p>
+			</div>
+		</section>
+
+		<!-- ── What Teams Learn ─────────────────────────────────── -->
+		<section class="sec" id="learn">
+			<div class="wrap">
+				<div class="sec__intro">
+					<p class="kicker" data-i18n="learn.kicker">What Teams Learn</p>
+					<h2 class="h2--big" data-i18n="learn.h2">Learn security by making decisions.</h2>
+				</div>
+				<div class="grid grid--3">
+					<article class="tile tile--num">
+						<h3 data-i18n="learn.t1h">Security requires prioritization</h3>
+						<p data-i18n="learn.t1p">Not every risk can be treated now. Teams practice choosing where limited resources go, and defending that choice.</p>
+					</article>
+					<article class="tile tile--num">
+						<h3 data-i18n="learn.t2h">Technical decisions are business decisions</h3>
+						<p data-i18n="learn.t2p">Architecture, shortcuts and technical debt reappear as budget, reputation and customer trust.</p>
+					</article>
+					<article class="tile tile--num">
+						<h3 data-i18n="learn.t3h">Risk stops being abstract</h3>
+						<p data-i18n="learn.t3p">Participants argue about accepting, treating and transferring risk — then live with what they chose.</p>
+					</article>
+					<article class="tile tile--num">
+						<h3 data-i18n="learn.t4h">Timing matters</h3>
+						<p data-i18n="learn.t4p">A control applied late costs more than the same control applied at the right moment. The game makes that visible.</p>
+					</article>
+					<article class="tile tile--num">
+						<h3 data-i18n="learn.t5h">Communication prevents consequences</h3>
+						<p data-i18n="learn.t5p">Security, engineering, product and leadership have to actually talk. Most damage is predictable in hindsight.</p>
+					</article>
+					<article class="tile tile--num">
+						<h3 data-i18n="learn.t6h">Judgement under uncertainty</h3>
+						<p data-i18n="learn.t6p">Real decisions rarely wait for complete information. Neither do these.</p>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- ── Who Is It For ────────────────────────────────────── -->
+		<section class="sec sec--alt" id="audience">
+			<div class="wrap sec__split">
+				<div class="sec__head">
+					<p class="kicker" data-i18n="who.kicker">Who Is It For</p>
+					<h2 data-i18n="who.h2">Built for the people who have to live with the decision.</h2>
+					<p class="sec__head-note" data-i18n="who.note">Participants do not need to be security experts. Mixed tables work best — that is where the argument is.</p>
+				</div>
+				<div class="sec__body">
+					<div class="groups">
+						<div class="group">
+							<h3 data-i18n="who.g1h">Engineering</h3>
+							<p data-i18n="who.g1p">Developers, software architects, tech leads, engineering managers</p>
+						</div>
+						<div class="group">
+							<h3 data-i18n="who.g2h">Security</h3>
+							<p data-i18n="who.g2p">Application Security, DevSecOps, Security Champions, risk analysts</p>
+						</div>
+						<div class="group">
+							<h3 data-i18n="who.g3h">Product &amp; Leadership</h3>
+							<p data-i18n="who.g3p">Product Owners, delivery leads, technology leadership</p>
+						</div>
+						<div class="group">
+							<h3 data-i18n="who.g4h">Education &amp; Community</h3>
+							<p data-i18n="who.g4p">Students, professors, universities, conferences, technology communities</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ── Use Cases ────────────────────────────────────────── -->
+		<section class="sec" id="usecases">
+			<div class="wrap">
+				<div class="sec__intro">
+					<p class="kicker" data-i18n="use.kicker">Use Cases</p>
+					<h2 class="h2--big" data-i18n="use.h2">Turn AppSec into an experience.</h2>
+				</div>
+				<div class="grid grid--3">
+					<article class="tile">
+						<h3 data-i18n="use.t1h">Corporate workshops</h3>
+						<p data-i18n="use.t1p">A facilitated session inside your company: context, rules, a game played together, and a debrief that connects the table back to your real backlog.</p>
+					</article>
+					<article class="tile">
+						<h3 data-i18n="use.t2h">Security Champions programs</h3>
+						<p data-i18n="use.t2p">Give champions a shared experience for reasoning about risk with the teams they support.</p>
+					</article>
+					<article class="tile">
+						<h3 data-i18n="use.t3h">Training</h3>
+						<p data-i18n="use.t3p">Fits Secure Software Development, AppSec, DevSecOps, Threat Modeling, risk management and security culture programs.</p>
+					</article>
+					<article class="tile">
+						<h3 data-i18n="use.t4h">Universities</h3>
+						<p data-i18n="use.t4p">Supports software engineering, information security, project management, architecture and risk management courses.</p>
+					</article>
+					<article class="tile">
+						<h3 data-i18n="use.t5h">Conferences &amp; events</h3>
+						<p data-i18n="use.t5p">Run it as a hands-on workshop, a village activity, a competition or a community session alongside the main agenda.</p>
+					</article>
+					<article class="tile">
+						<h3 data-i18n="use.t6h">Corporate licensing</h3>
+						<p data-i18n="use.t6p">Licensing and subscription models for internal programs and recurring training. Talk to us about licensing.</p>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- ── Why C&C ──────────────────────────────────────────── -->
+		<section class="sec sec--alt" id="why">
+			<div class="wrap">
+				<div class="sec__intro">
+					<p class="kicker" data-i18n="why.kicker">Why C&amp;C</p>
+					<h2 class="h2--big" data-i18n="why.h2">Your shortcuts have consequences. So does your training.</h2>
+				</div>
+				<ul class="why">
+					<li><h3 data-i18n="why.i1h">Built by an AppSec practitioner</h3><p data-i18n="why.i1p">Grounded in real work with application security, software engineering, DevSecOps and corporate programs.</p></li>
+					<li><h3 data-i18n="why.i2h">Security inside business context</h3><p data-i18n="why.i2p">Participants balance security against deadline, budget, quality and customer satisfaction — the way it actually happens.</p></li>
+					<li><h3 data-i18n="why.i3h">Consequences you can see</h3><p data-i18n="why.i3p">Every choice changes the state of the game. Nothing is theoretical for long.</p></li>
+					<li><h3 data-i18n="why.i4h">Collaborative by design</h3><p data-i18n="why.i4p">The game rewards debate, negotiation and teams that talk to each other.</p></li>
+					<li><h3 data-i18n="why.i5h">Works at any maturity level</h3><p data-i18n="why.i5p">Usable with students, experienced developers, security professionals and leadership.</p></li>
+					<li><h3 data-i18n="why.i6h">Adaptable</h3><p data-i18n="why.i6p">Facilitation adjusts to the audience, the time available, the objectives and the context of the event or company.</p></li>
+					<li><h3 data-i18n="why.i7h">Memorable</h3><p data-i18n="why.i7p">Participants experience the problem instead of listening to a description of it.</p></li>
+					<li><h3 data-i18n="why.i8h">Risk-driven discussion</h3><p data-i18n="why.i8p">Decisions are argued on impact, likelihood, context and the resources actually available.</p></li>
+				</ul>
+			</div>
+		</section>
+
+		<!-- ── Creator ──────────────────────────────────────────── -->
+		<section class="sec" id="creator">
+			<div class="wrap sec__split">
+				<div class="sec__head">
+					<p class="kicker" data-i18n="cre.kicker">About the Creator</p>
+					<h2 data-i18n="cre.h2">Cássio Batista Pereira</h2>
+				</div>
+				<div class="sec__body prose">
+					<p data-i18n="cre.p1">Application Security specialist, professor, writer, podcaster and speaker, with around two decades in technology and security — and a background in software development and architecture before that.</p>
+					<p data-i18n="cre.p2">He works across Application Security, Secure Software Development, DevSecOps, Threat Modeling, Security Champions programs, vulnerability management, and security education and awareness. He builds training, initiatives and products that pull security, engineering and business closer together.</p>
+					<p data-i18n="cre.p3">C&amp;C comes out of that practice. The game is built on decisions he has watched teams get right — and get wrong.</p>
+					<p class="prose__link">
+						<a href="https://cassiodeveloper.com.br/en" target="_blank" rel="noopener" data-cta="creator_site" data-i18n="cre.link">cassiodeveloper.com.br →</a>
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- ── FAQ ──────────────────────────────────────────────── -->
+		<section class="sec sec--alt" id="faq">
+			<div class="wrap">
+				<div class="sec__intro">
+					<p class="kicker" data-i18n="faq.kicker">FAQ</p>
+					<h2 class="h2--big" data-i18n="faq.h2">Questions before the first move.</h2>
+				</div>
+				<div class="faq">
+					<details>
+						<summary data-i18n="faq.q1">Is Codes &amp; Consequences a technical game?</summary>
+						<p data-i18n="faq.a1">It covers technical and strategic decisions, but participants do not need to be security experts. The discussion is the content.</p>
+					</details>
+					<details>
+						<summary data-i18n="faq.q2">Who can play?</summary>
+						<p data-i18n="faq.a2">Developers, security professionals, architects, Product Owners, managers, students and other technology professionals. Mixed groups tend to get the most out of it.</p>
+					</details>
+					<details>
+						<summary data-i18n="faq.q3">How many people can participate?</summary>
+						<p data-i18n="faq.a3">The format varies according to the workshop, the event and the game configuration used. Contact us for details.</p>
+					</details>
+					<details>
+						<summary data-i18n="faq.q4">How long does a session take?</summary>
+						<p data-i18n="faq.a4">Duration depends on the number of participants, the depth of the discussion and the format selected. Contact us for details.</p>
+					</details>
+					<details>
+						<summary data-i18n="faq.q5">Can the game be used in corporate training?</summary>
+						<p data-i18n="faq.a5">Yes. It suits workshops, internal security programs, Security Champions initiatives and secure development training.</p>
+					</details>
+					<details>
+						<summary data-i18n="faq.q6">Can it be used at events?</summary>
+						<p data-i18n="faq.a6">Yes. It can run as a workshop, a competition, a village activity or an interactive community session.</p>
+					</details>
+					<details>
+						<summary data-i18n="faq.q7">Is the game available for licensing?</summary>
+						<p data-i18n="faq.a7">Licensing and subscription models may be offered to companies and partners. Talk to us about licensing.</p>
+					</details>
+					<details>
+						<summary data-i18n="faq.q8">Is the game customizable?</summary>
+						<p data-i18n="faq.a8">Sessions and facilitation may be adapted to different audiences and business contexts. Ask us what you have in mind.</p>
+					</details>
+				</div>
+			</div>
+		</section>
+
+		<!-- ── Final CTA ────────────────────────────────────────── -->
+		<section class="cta" id="contact">
+			<div class="wrap cta__inner">
+				<p class="kicker" data-i18n="cta.kicker">Get in touch</p>
+				<h2 class="cta__h2" data-i18n="cta.h2">Ready to face the consequences?</h2>
+				<p class="lede" data-i18n="cta.p">Bring C&amp;C to your team, your program or your event. Sessions, workshops and licensing are arranged directly with the creator.</p>
+				<div class="cta__actions">
+					<a class="btn btn--lg" href="mailto:cassio@cassiobp.com.br?subject=Codes%20%26%20Consequences%20%E2%80%94%20Session%20request" data-cta="final_session" data-i18n="cta.b1">Request a session</a>
+					<a class="btn btn--ghost btn--lg" href="mailto:cassio@cassiobp.com.br?subject=Codes%20%26%20Consequences%20%E2%80%94%20Licensing" data-cta="final_licensing" data-i18n="cta.b2">Talk about licensing</a>
+				</div>
+				<p class="cta__mail">
+					<a href="mailto:cassio@cassiobp.com.br" data-cta="final_mail">cassio@cassiobp.com.br</a>
+				</p>
+				<p class="cta__close" data-i18n="cta.close">You make the decisions. The game delivers the consequences.</p>
+			</div>
+		</section>
+	</main>
+
+	<footer class="foot">
+		<div class="wrap">
+			<img class="foot__mark" src="img/logo-dark.png" alt="Codes &amp; Consequences" width="1023" height="728" loading="lazy" />
+			<div class="foot__inner">
+			<p class="foot__ip" data-i18n="foot.ip">© Codes &amp; Consequences. Created by Cássio Batista Pereira. All rights reserved.</p>
+			<div class="foot__right">
+				<ul class="social">
+					<li>
+						<a href="https://x.com/codesnconseqs" target="_blank" rel="noopener" data-cta="social_x" aria-label="Codes &amp; Consequences on X">
+							<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+								<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+							</svg>
+						</a>
+					</li>
+					<li>
+						<a href="https://instagram.com/codesandconsequences" target="_blank" rel="noopener" data-cta="social_instagram" aria-label="Codes &amp; Consequences on Instagram">
+							<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+								<path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+							</svg>
+						</a>
+					</li>
+				</ul>
+				<p class="foot__by">
+					<a href="https://cassiodeveloper.com.br/en" target="_blank" rel="noopener">cassiodeveloper.com.br</a>
+					<span aria-hidden="true">·</span>
+					<a href="mailto:cassio@cassiobp.com.br">cassio@cassiobp.com.br</a>
+				</p>
+			</div>
+			</div>
+		</div>
+	</footer>
+
+	<script src="js/i18n.js"></script>
+	<script src="js/site.js"></script>
 </body>
 </html>
