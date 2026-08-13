@@ -511,18 +511,18 @@
 		</section>
 	</main>
 
-	<section class="ladder-next" aria-label="What comes next">
+	<section class="ladder-next" aria-label="next">
   <div class="ladder-next__inner">
-    <p class="ladder-next__kicker">What comes next</p>
+    <p class="ladder-next__kicker" data-pt="Próximo passo" data-en="What comes next">What comes next</p>
     <div class="ladder-next__cards">
       <a class="ladder-next__card ladder-next__card--primary" href="https://cassiodeveloper.com.br/IronSoftware/" data-ladder-from="capacitacao" data-ladder-to="capacitacao">
-        <span class="ladder-next__title">AppSec: Software of Iron</span>
-        <span class="ladder-next__reason">From the board to the hard 8-hour practice.</span>
-        <span class="ladder-next__go">See the training &rarr;</span>
+        <span class="ladder-next__title" data-pt="AppSec: Software de Ferro" data-en="AppSec: Software of Iron">AppSec: Software of Iron</span>
+        <span class="ladder-next__reason" data-pt="Do tabuleiro para a prática dura de 8h." data-en="From the board to the hard 8-hour practice.">From the board to the hard 8-hour practice.</span>
+        <span class="ladder-next__go" data-pt="Ver o treinamento →" data-en="See the training →">See the training →</span>
       </a>
       <a class="ladder-next__card" href="https://cassiodeveloper.com.br/cybersecgames/" data-ladder-from="capacitacao" data-ladder-to="capacitacao">
-        <span class="ladder-next__title">CyberSec Games</span>
-        <span class="ladder-next__reason">Bring facilitated security games to your team or event.</span>
+        <span class="ladder-next__title" data-pt="CyberSec Games" data-en="CyberSec Games">CyberSec Games</span>
+        <span class="ladder-next__reason" data-pt="Leve jogos de segurança facilitados ao seu time ou evento." data-en="Bring facilitated security games to your team or event.">Bring facilitated security games to your team or event.</span>
       </a>
     </div>
   </div>
@@ -545,11 +545,15 @@
 </style>
 
 <script>
-  document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('.ladder-next__card');
-    if(!a||!window.gtag)return;
-    gtag('event','ladder_click',{from_step:a.getAttribute('data-ladder-from'),to_step:a.getAttribute('data-ladder-to'),link_url:a.href,source_page:location.pathname});
-  });
+(function(){
+  var root=document.documentElement;
+  function apply(){var pt=(root.getAttribute('lang')||'').toLowerCase().indexOf('pt')===0;
+    document.querySelectorAll('.ladder-next [data-pt][data-en]').forEach(function(el){el.textContent=pt?el.getAttribute('data-pt'):el.getAttribute('data-en');});}
+  apply();
+  try{new MutationObserver(apply).observe(root,{attributes:true,attributeFilter:['lang']});}catch(e){}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.ladder-next__card');if(!a||!window.gtag)return;
+    gtag('event','ladder_click',{from_step:a.getAttribute('data-ladder-from'),to_step:a.getAttribute('data-ladder-to'),link_url:a.href,source_page:location.pathname});});
+})();
 </script>
 
 <footer class="foot">
