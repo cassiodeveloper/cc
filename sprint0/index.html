@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codes &amp; Consequences | Sprint 0: open the box</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://codesandconsequences.com/">
+<script>
+/* A/B variant b. Keeps the visitor's bucket sticky (see the script in /index.html). */
+(function(){var v='b';try{var q=new URLSearchParams(location.search).get('ab');if(q==='a'||q==='b')v=q;localStorage.setItem('cc_ab','b');}catch(e){}window.CC_AB='b';})();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6Y0SSLFHJB"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('set',{ab_variant:'b',page_variant:'sprint0'});
+gtag('set','user_properties',{ab_variant:'b'});
+gtag('config','G-6Y0SSLFHJB');gtag('config','G-NL5R9VPGV9');
+try{if(sessionStorage.getItem('cc_ab_new')){sessionStorage.removeItem('cc_ab_new');gtag('event','ab_assign',{ab_variant:'b'});}}catch(e){}
+</script>
+<meta name="description" content="Codes &amp; Consequences is an Application Security board game. Open the box, accept Ticket #0001 and make the calls. Every decision has consequences.">
+<meta name="theme-color" content="#0A0A09">
+<link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+<link rel="apple-touch-icon" href="/img/logo.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Codes &amp; Consequences">
+<meta property="og:title" content="Codes &amp; Consequences | The Application Security Board Game">
+<meta property="og:description" content="A board game that turns secure software development into a practical experience of strategy, risk and collaboration. Every decision has consequences.">
+<meta property="og:url" content="https://codesandconsequences.com/">
+<meta property="og:image" content="https://codesandconsequences.com/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@codesnconseqs">
+<meta name="twitter:title" content="Codes &amp; Consequences | The Application Security Board Game">
+<meta name="twitter:description" content="A board game that turns secure software development into a practical experience of strategy, risk and collaboration. Every decision has consequences.">
+<meta name="twitter:image" content="https://codesandconsequences.com/img/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto+Slab:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#0A0A09;--bg-alt:#101010;--panel:#161613;--line:#26261F;
+ --ink:#F5F5F2;--dim:#A8A89F;--faint:#8A8A82;
+ --gold:#F2C700;--olive:#AAB600;--red:#D40011;--red-ink:#FF4D5B;
+ --serif:"Roboto Slab",Georgia,serif;
+ --sans:"Inter",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+ --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+ --gut:clamp(1.25rem,4vw,3rem);
+ --hud:52px;
+ --edge:max(var(--gut),calc((100vw - 1440px)/2 + var(--gut)));
+ --W:440px;--D:300px;--H:84px;--L:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--serif);font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0}
+p{margin:0}
+a{color:inherit}
+.mono{font-family:var(--mono)}
+.kicker{font-family:var(--mono);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.8rem 1.4rem;background:var(--gold);color:#000;font:600 .95rem var(--sans);text-decoration:none;border:0;cursor:pointer}
+.btn--ghost{background:transparent;color:var(--ink);outline:1px solid var(--line)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ── HUD ─────────────────────────────────────── */
+.hud{position:fixed;inset:0 0 auto 0;height:var(--hud);z-index:50;display:flex;align-items:center;gap:clamp(.75rem,2vw,2rem);padding:0 var(--gut);background:rgba(10,10,9,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
+.hud__brand img{height:26px;display:block}
+.hud__phase{color:var(--gold);white-space:nowrap}
+.hud__meters{display:flex;gap:clamp(.75rem,2vw,1.75rem);margin-left:auto;align-items:center}
+.m{display:flex;align-items:center;gap:.5rem;white-space:nowrap;color:var(--dim)}
+.m b{color:var(--ink);font-weight:600;transition:color .4s}
+.m b.up{color:var(--olive)} .m b.down{color:var(--red-ink)}
+.bar{width:64px;height:6px;background:#22221c;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--gold);transition:width .6s var(--e,ease)}
+.m.flash{animation:flash .8s}
+@keyframes flash{0%,100%{background:transparent}30%{background:rgba(242,199,0,.18)}}
+.hud__right{display:flex;gap:.6rem;align-items:center}
+.lang{background:none;border:0;color:var(--dim);font:inherit;letter-spacing:inherit;cursor:pointer;padding:.4rem;min-height:36px}
+.lang[aria-pressed=true]{color:var(--ink)}
+.skip{color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:.45rem .7rem;white-space:nowrap}
+.skip:hover{border-color:var(--gold)}
+
+/* ── Hero: pinned box ────────────────────────── */
+.hero{position:relative;height:420vh}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(ellipse at 50% 58%,#25251f 0%,var(--bg) 70%)}
+.scene{position:absolute;left:50%;top:57%;width:0;height:0;transform:scale(var(--s,1))}
+.persp{position:absolute;left:0;top:0;perspective:1500px;perspective-origin:50% 20%}
+#world{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.g{position:absolute;transform-style:preserve-3d}
+.f{position:absolute;backface-visibility:hidden}
+.box{left:calc(var(--W)/-2);top:calc(var(--D)/-2);width:var(--W);height:var(--D)}
+.mesh{background-color:#09090a;background-image:repeating-linear-gradient(45deg,rgba(242,199,0,.07) 0 1px,transparent 1px 22px),repeating-linear-gradient(-45deg,rgba(242,199,0,.07) 0 1px,transparent 1px 22px)}
+.floor{width:var(--W);height:var(--D);background:#0c0c0b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden}
+.floor .glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(242,199,0,.28),transparent 62%);opacity:0}
+.redact{display:flex;flex-direction:column;gap:7px;align-items:center}
+.redact span{display:block;height:9px;background:#000;outline:1px solid #222}
+.redact em{font:600 9px var(--mono);letter-spacing:.2em;color:var(--red-ink);font-style:normal}
+
+.copy{position:absolute;left:var(--edge);right:var(--gut);top:calc(50% + var(--hud)/2);transform:translateY(-50%);max-width:min(720px,52vw);transition:opacity .4s}
+.copy h1{font-size:clamp(1.9rem,4.4vw,4.8rem)}
+.copy h1 span,.copy h1 em{display:block;white-space:nowrap}
+.copy h1 em{font-style:normal;color:var(--gold)}
+.copy .lede{margin-top:1rem;color:var(--dim);max-width:34rem;font-size:clamp(1rem,1.2vw,1.125rem)}
+.cap{position:absolute;left:var(--edge);bottom:clamp(1.5rem,6vh,3.5rem);max-width:520px;transition:opacity .35s}
+.cap .t{font-family:var(--serif);font-weight:800;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.1;margin-top:.4rem}
+.cap .s{color:var(--dim);margin-top:.4rem}
+.hint{position:absolute;right:var(--edge);bottom:clamp(1.5rem,6vh,3.5rem);font:.7rem var(--mono);letter-spacing:.2em;color:var(--faint);text-transform:uppercase;display:flex;align-items:center;gap:.6rem}
+.hint i{width:1px;height:38px;background:linear-gradient(var(--gold),transparent);animation:drip 1.6s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}60%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(1);opacity:0}}
+.progress{position:absolute;left:0;bottom:0;height:2px;background:var(--gold);width:0}
+
+/* final ticket (crisp 2D) */
+.ticket{position:absolute;left:50%;top:50%;width:min(420px,86vw);transform:translate(-50%,-44%);background:#F5F5F2;color:#000;border-top:6px solid var(--red);padding:1.4rem 1.5rem 1.2rem;box-shadow:0 30px 80px rgba(0,0,0,.6);opacity:0;pointer-events:none}
+.ticket.on{pointer-events:auto}
+.ticket h2{font-family:var(--mono);font-size:1.35rem;letter-spacing:.04em;font-weight:700}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:.25rem 1rem;margin:.9rem 0 0;font:.8rem/1.5 var(--mono)}
+.ticket dt{color:#5a5a5f}.ticket dd{margin:0;font-weight:600}
+.ticket .stamp{position:absolute;right:-.6rem;top:-1.2rem;background:var(--red);color:#fff;font:600 .62rem var(--mono);letter-spacing:.12em;padding:.35rem .6rem;transform:rotate(-7deg)}
+.ticket .bar-r{display:inline-block;width:3.2em;height:.8em;background:#000;vertical-align:-.05em}
+.ticket .go{margin-top:1.1rem;width:100%}
+
+/* ── Sprint phases ───────────────────────────── */
+.phase{padding:clamp(5rem,12vw,9rem) var(--gut);border-top:1px solid var(--line);scroll-margin-top:var(--hud)}
+.phase:nth-of-type(even){background:var(--bg-alt)}
+.wrap{max-width:1100px;margin:0 auto}
+.phase__head{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;max-width:760px}
+.phase__n{font:600 .75rem var(--mono);letter-spacing:.2em;color:var(--faint)}
+.phase h2{font-size:clamp(2rem,4.4vw,3.4rem)}
+.phase .p{color:var(--dim);max-width:40rem;margin-top:1rem;font-size:1.05rem}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+
+.stack{display:grid;gap:1rem;margin-top:2.5rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.chip{border:1px solid var(--line);padding:1.2rem;background:var(--panel);position:relative}
+.chip b{display:block;font-family:var(--serif);font-size:1.1rem}
+.chip span{color:var(--dim);font-size:.92rem}
+.chip.lock::after{content:"[REDACTED]";position:absolute;right:.8rem;top:.8rem;font:600 .6rem var(--mono);letter-spacing:.16em;color:var(--red-ink)}
+
+/* dilemmas */
+.dilemmas{display:grid;gap:1.5rem;margin-top:2.5rem}
+.dl{border:1px solid var(--line);background:var(--panel);padding:clamp(1.25rem,3vw,2rem);display:grid;gap:1.1rem;position:relative;overflow:hidden}
+.dl::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--red)}
+.dl__tag{font:600 .68rem var(--mono);letter-spacing:.2em;color:var(--red-ink);text-transform:uppercase}
+.dl h3{font-size:clamp(1.35rem,2.6vw,1.9rem)}
+.dl__opts{display:flex;flex-wrap:wrap;gap:.75rem}
+.opt{min-height:48px;padding:.75rem 1.1rem;background:transparent;color:var(--ink);border:1px solid #3a3a31;font:500 .95rem var(--sans);cursor:pointer;text-align:left}
+.opt:hover{border-color:var(--gold)}
+.opt[aria-pressed=true]{background:var(--gold);color:#000;border-color:var(--gold)}
+.opt:disabled:not([aria-pressed=true]){opacity:.35;cursor:default}
+.dl__out{font-family:var(--serif);font-size:1.1rem;color:var(--ink);min-height:1.6em}
+.dl__out small{display:block;font:.72rem var(--mono);letter-spacing:.14em;color:var(--faint);margin-top:.4rem;text-transform:uppercase}
+.dl.done .dl__out{animation:in .6s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+
+/* review */
+.review{display:grid;gap:1rem;margin-top:2.5rem}
+.rv{border-left:2px solid var(--line);padding:.3rem 0 .3rem 1rem;color:var(--dim)}
+.rv b{color:var(--ink)}
+.rv.bad{border-color:var(--red)}
+.rv.good{border-color:var(--olive)}
+.root{margin-top:3rem;padding:2rem;border:1px solid var(--gold);background:linear-gradient(135deg,rgba(242,199,0,.08),transparent)}
+.root h3{font-size:clamp(1.6rem,3.4vw,2.6rem)}
+.root .p{margin-top:.8rem}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem}
+.foot{padding:2.5rem var(--gut);border-top:1px solid var(--line);color:var(--faint);font-size:.82rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.foot img{height:22px;opacity:.7}
+
+@media (max-width:820px){
+ .m.opt-hide{display:none}
+ .hud__phase{display:none}
+ .bar{width:44px}
+ .copy{top:calc(var(--hud) + 1.25rem);transform:none;max-width:none}
+ .copy h1{font-size:8.4vw}
+ .scene{top:60%}
+ .hint{display:none}
+}
+@media (max-width:480px){
+ .hud{font-size:.6rem;gap:.6rem}
+ .hud__brand{display:none}
+ #mBudget span.lbl{display:none}
+}
+@media (max-width:400px){ #mRep span.lbl{display:none} .skip{padding:.45rem .5rem} }
+/* Reduced motion: no pinning, box shown open, nothing moves */
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .hero{height:auto}
+ .stage{position:relative;height:100vh;min-height:620px}
+ .reveal{opacity:1;transform:none;transition:none}
+ .hint i,.m.flash,.dl.done .dl__out{animation:none}
+ .bar i{transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- HUD: the site's nav is the game's status bar -->
+<header class="hud" role="banner">
+ <a class="hud__brand" href="/" aria-label="Codes &amp; Consequences"><img src="/img/logo-dark.png" alt=""></a>
+ <span class="hud__phase" id="phase">Sprint 0 · Onboarding</span>
+ <div class="hud__meters" role="status" aria-live="polite" aria-label="Status">
+  <div class="m" id="mBudget"><span class="lbl" data-k="hud.budget">Budget</span><span class="bar" aria-hidden="true"><i id="budgetBar" style="width:80%"></i></span><span class="sr" id="budgetSr">80%</span></div>
+  <div class="m" id="mRep"><span class="lbl" data-k="hud.rep">Reputation</span><b id="rep">Neutral</b></div>
+  <div class="m opt-hide" id="mSat"><span class="lbl" data-k="hud.sat">Client</span><b id="sat">Neutral</b></div>
+  <div class="m opt-hide" id="mRisk"><span class="lbl" data-k="hud.risk">Risk</span><b id="risk" title="">??</b></div>
+ </div>
+ <div class="hud__right">
+  <button class="lang" data-lang="en" aria-pressed="true">EN</button>
+  <button class="lang" data-lang="pt" aria-pressed="false">PT</button>
+  <a class="skip" href="#brief" data-k="hud.skip" data-ev="skip_game">Skip the game</a>
+ </div>
+</header>
+
+<main>
+<!-- ── Hero: scroll opens the box ─────────────────────────── -->
+<section class="hero" id="top" aria-labelledby="h1">
+ <div class="stage" id="stage">
+  <div class="scene" aria-hidden="true"><div class="persp"><div id="world">
+   <div class="g box" id="box">
+    <div class="f" style="left:-40px;top:-30px;width:520px;height:370px;background:radial-gradient(ellipse,rgba(0,0,0,.85),transparent 68%);transform:translateZ(-2px)"></div>
+    <!-- interior floor: nothing real is shown -->
+    <div class="f floor" style="transform:translateZ(1px)">
+     <div class="glow" id="glow"></div>
+     <div class="mono" style="font-size:10px;letter-spacing:.22em;color:var(--gold);position:relative">LAYER 05 / CORE</div>
+     <div class="redact" style="position:relative"><span style="width:220px"></span><span style="width:160px"></span><span style="width:190px"></span><em>[ REDACTED · PLAYERS ONLY ]</em></div>
+    </div>
+    <!-- outer walls -->
+    <div class="f" style="width:var(--W);height:var(--H);top:var(--D);transform-origin:top;transform:rotateX(90deg);background:#0b0b0c"></div>
+    <div class="f" style="width:var(--W);height:var(--H);top:0;transform-origin:top;transform:rotateX(90deg) rotateY(180deg);background:#0b0b0c"></div>
+    <div class="f" style="width:var(--H);height:var(--D);left:0;transform-origin:left;transform:rotateY(-90deg) rotateX(180deg);background:#0b0b0c"></div>
+    <div class="f" style="width:var(--H);height:var(--D);left:var(--W);transform-origin:left;transform:rotateY(-90deg);background:#0b0b0c"></div>
+    <!-- inner walls -->
+    <div class="f" style="width:var(--W);height:var(--H);top:var(--D);transform-origin:top;transform:rotateX(90deg) rotateY(180deg);background:#24241f"></div>
+    <div class="f" style="width:var(--W);height:var(--H);top:0;transform-origin:top;transform:rotateX(90deg);background:#1c1c19;display:flex;align-items:center;justify-content:center"><span class="mono" style="transform:rotate(180deg);font-size:9px;letter-spacing:.2em;color:#8a8a82">BUILD v1.0.0-rc · KNOWN ISSUES: YES</span></div>
+    <div class="f" style="width:var(--H);height:var(--D);left:0;transform-origin:left;transform:rotateY(-90deg);background:#191916"></div>
+    <div class="f" style="width:var(--H);height:var(--D);left:var(--W);transform-origin:left;transform:rotateY(-90deg) rotateX(180deg);background:#191916"></div>
+
+    <!-- ticket rising from the box -->
+    <div class="g" id="tk3" style="left:125px;top:100px;width:190px;height:96px">
+     <div class="f" style="width:190px;height:96px;background:#F5F5F2;color:#000;padding:8px 10px;border-top:4px solid var(--red);transform:translateZ(1px)">
+      <div class="mono" style="font-size:11px;font-weight:700;margin-bottom:3px">TICKET #0001</div>
+      <div class="mono" style="font-size:6.5px;line-height:1.55;color:#46464A">Requester <b style="color:#000">Hospital <span style="display:inline-block;width:18px;height:5px;background:#000"></span></b><br>Priority <b style="color:#A8000E">HIGH</b><br>Status <b style="color:#004E91">OPEN</b></div>
+     </div>
+    </div>
+
+    <!-- lid, hinged at the back edge -->
+    <div class="g" id="lid" style="left:-3px;top:-3px;width:446px;height:306px;transform-origin:50% 0 0">
+     <div class="f mesh" style="width:446px;height:306px;transform:translateZ(var(--L));display:flex;align-items:center;justify-content:center;outline:1px solid #2c2c2f">
+      <img src="/img/logo-dark.png" alt="" style="width:170px">
+      <div class="mono" style="position:absolute;left:16px;bottom:12px;font-size:7px;letter-spacing:.16em;color:var(--gold)">AN APPLICATION SECURITY BOARD GAME</div>
+      <img src="/img/antsec.png" alt="" style="position:absolute;right:14px;bottom:10px;width:40px">
+     </div>
+     <div class="f" style="width:446px;height:306px;transform:rotateX(180deg);background:#0a0a0b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:30px;outline:1px solid #2c2c2f">
+      <div style="font:700 22px var(--serif)">Every decision has consequences.</div>
+      <div style="font:700 22px var(--serif);color:var(--red-ink)">Including opening this box.</div>
+     </div>
+     <div class="f" style="width:446px;height:var(--L);top:306px;transform-origin:top;transform:rotateX(90deg) rotateY(180deg);background:#2e2e33"></div>
+     <div class="f" style="width:446px;height:var(--L);top:0;transform-origin:top;transform:rotateX(90deg);background:#121214"></div>
+     <div class="f" style="width:var(--L);height:306px;left:0;transform-origin:left;transform:rotateY(-90deg);background:#0f0f11"></div>
+     <div class="f" style="width:var(--L);height:306px;left:446px;transform-origin:left;transform:rotateY(-90deg) rotateX(180deg);background:#232327"></div>
+     <div class="g" style="left:200px;top:256px;transform:translateZ(calc(var(--L) + 1px))">
+      <div class="f" id="sealA" style="width:24px;height:48px;overflow:hidden"><div style="position:absolute;left:7px;top:7px;width:34px;height:34px;background:var(--gold);transform:rotate(45deg)"></div><div class="mono" style="position:absolute;left:12px;top:19px;font-size:6px;font-weight:700;color:#000">CC-0</div></div>
+      <div class="f" id="sealB" style="width:24px;height:48px;left:24px;overflow:hidden"><div style="position:absolute;left:-17px;top:7px;width:34px;height:34px;background:var(--gold);transform:rotate(45deg)"></div><div class="mono" style="position:absolute;left:0;top:19px;font-size:6px;font-weight:700;color:#000">0001</div></div>
+     </div>
+    </div>
+
+    <!-- sleeve -->
+    <div class="g" id="sleeve" style="left:-6px;top:-6px;width:452px;height:312px">
+     <div class="f" style="width:452px;height:312px;transform:translateZ(103px);background:#000;outline:1px solid #2c2c2f;display:flex;align-items:center;justify-content:center">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:12px"><img src="/img/logo-dark.png" alt="" style="width:180px"><div style="font:700 italic 18px var(--serif)">Every decision has consequences.</div></div>
+      <img src="/img/antsec.png" alt="" style="position:absolute;right:16px;bottom:12px;width:34px">
+     </div>
+     <div class="f" style="width:452px;height:103px;top:209px;transform-origin:bottom;transform:rotateX(-90deg);background:#050505;display:flex;align-items:center;justify-content:center"><span style="font:700 italic 16px var(--serif)">Build fast. Spend wisely. Stay secure.</span></div>
+     <div class="f" style="width:452px;height:103px;top:0;transform-origin:top;transform:rotateX(90deg);background:#050505"></div>
+    </div>
+   </div>
+  </div></div></div>
+
+  <!-- Real, indexable copy. Always in the DOM. -->
+  <div class="copy" id="copy">
+   <p class="kicker" data-k="hero.kicker">Codes &amp; Consequences · Sprint 0</p>
+   <h1 id="h1" style="margin-top:.8rem"><span data-k="hero.h1a">Every decision has</span><span class="sr"> </span><em data-k="hero.h1b">consequences.</em></h1>
+   <p class="lede" data-k="hero.lede">A board game that turns secure software development into a practical experience of strategy, risk and collaboration. You just got hired. Open the box.</p>
+  </div>
+
+  <div class="cap" id="cap" aria-hidden="true"><div class="kicker" id="capn"></div><div class="t" id="capt"></div><div class="s" id="caps"></div></div>
+  <div class="hint" id="hint" aria-hidden="true"><i></i><span data-k="hero.hint">Scroll to open</span></div>
+
+  <article class="ticket" id="ticket" aria-labelledby="tkh">
+   <span class="stamp">CONFIDENTIAL · PATIENT DATA</span>
+   <h2 id="tkh">TICKET #0001</h2>
+   <dl>
+    <dt data-k="tk.req">Requester</dt><dd>Hospital <span class="bar-r" aria-label="redacted"></span></dd>
+    <dt data-k="tk.cat">Category</dt><dd data-k="tk.catv">New features · Patient data</dd>
+    <dt data-k="tk.pri">Priority</dt><dd style="color:#A8000E">HIGH</dd>
+    <dt data-k="tk.ass">Assignee</dt><dd data-k="tk.you">You</dd>
+    <dt data-k="tk.st">Status</dt><dd style="color:#004E91">OPEN</dd>
+   </dl>
+   <a class="btn go" href="#plan" data-k="tk.go" data-ev="ticket_accept">Accept the ticket</a>
+  </article>
+  <div class="progress" id="prog"></div>
+ </div>
+</section>
+
+<!-- ── 01 Plan ───────────────────────────────────────────── -->
+<section class="phase" id="plan" data-phase="plan">
+ <div class="wrap">
+  <div class="phase__head reveal">
+   <span class="phase__n">01 / PLAN</span>
+   <h2 data-k="plan.h2">One product. Limited resources. Countless consequences.</h2>
+   <p class="p" data-k="plan.p">Your first client is a hospital. Web, mobile, APIs, patient data and a legacy system nobody wants to touch. Before you build anything, your team decides what to build, what to protect and what to risk.</p>
+  </div>
+  <div class="stack reveal">
+   <div class="chip"><b data-k="plan.c1">Requirements</b><span data-k="plan.c1s">What the client asked for. And what they forgot to ask.</span></div>
+   <div class="chip"><b data-k="plan.c2">Security investment</b><span data-k="plan.c2s">Every control costs something. Choose when, not only what.</span></div>
+   <div class="chip lock"><b data-k="plan.c3">The rules</b><span data-k="plan.c3s">You find out at the table.</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- ── 02 Build / Face the unexpected ────────────────────── -->
+<section class="phase" id="build" data-phase="build">
+ <div class="wrap">
+  <div class="phase__head reveal">
+   <span class="phase__n">02 / BUILD · FACE THE UNEXPECTED</span>
+   <h2 data-k="build.h2">Security is easy when time and money are unlimited. Here, they are not.</h2>
+   <p class="p" data-k="build.p">Three calls. No right answer, only trade-offs. Watch the bar at the top of the page.</p>
+  </div>
+  <div class="dilemmas" id="dilemmas"></div>
+ </div>
+</section>
+
+<!-- ── 03 Review ─────────────────────────────────────────── -->
+<section class="phase" id="review" data-phase="review">
+ <div class="wrap">
+  <div class="phase__head reveal">
+   <span class="phase__n">03 / REVIEW</span>
+   <h2 data-k="rev.h2">Sprint review. Here is what your decisions did.</h2>
+   <p class="p" id="revEmpty" data-k="rev.empty">You have not decided anything yet. That is also a decision.</p>
+  </div>
+  <div class="review" id="reviewList"></div>
+  <div class="root reveal" id="brief">
+   <p class="kicker" data-k="root.k">Root cause</p>
+   <h3 data-k="root.h">You make the decisions. The game delivers the consequences.</h3>
+   <p class="p" data-k="root.p">This was a taste, not the game. At the table your team faces the whole sprint together: requirements, threats, surprises, budget and a client who keeps watching. For corporate workshops, Security Champions programs, universities and events.</p>
+   <div class="cta">
+    <a class="btn" href="mailto:cassio@cassiobp.com.br?subject=Codes%20%26%20Consequences%20%E2%80%94%20Session%20request" data-k="root.cta1" data-cta="sprint0_session">Bring C&amp;C to your team</a>
+    <a class="btn btn--ghost" href="mailto:cassio@cassiobp.com.br?subject=Codes%20%26%20Consequences%20%E2%80%94%20Licensing" data-k="root.cta4" data-cta="sprint0_licensing">Talk about licensing</a>
+    <a class="btn btn--ghost" href="/discover/" data-k="root.cta2" data-cta="sprint0_discover">Keep digging</a>
+    <button class="btn btn--ghost" type="button" id="replay" data-k="root.cta3" data-ev="replay">Play the sprint again</button>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="foot">
+ <span>© Codes &amp; Consequences. Created by Cássio Batista Pereira. All rights reserved.</span>
+ <img src="/img/antsec.png" alt="ANTSEC">
+</footer>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const seg=(t,a,b)=>ease(cl((t-a)/(b-a)));
+const L=(a,b,p)=>a+(b-a)*p;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const track=(name,params)=>{try{window.gtag&&gtag('event',name,Object.assign({source_page:'sprint0',ab_variant:'b',language:document.documentElement.lang},params||{}));}catch(e){}};
+
+/* ── i18n ── */
+const T={
+ en:{},
+ pt:{
+  'hud.budget':'Orçamento','hud.rep':'Reputação','hud.sat':'Cliente','hud.risk':'Risco','hud.skip':'Pular o jogo',
+  'hero.kicker':'Codes & Consequences · Sprint 0','hero.h1a':'Toda decisão tem','hero.h1b':'consequências.',
+  'hero.lede':'Um jogo de tabuleiro que transforma desenvolvimento seguro em uma experiência prática de estratégia, risco e colaboração. Você acabou de ser contratado. Abra a caixa.',
+  'hero.hint':'Role para abrir',
+  'tk.req':'Solicitante','tk.cat':'Categoria','tk.catv':'Novas features · Dados de pacientes','tk.pri':'Prioridade','tk.ass':'Responsável','tk.you':'Você','tk.st':'Status','tk.go':'Aceitar o ticket',
+  'plan.h2':'Um produto. Recursos limitados. Consequências sem fim.',
+  'plan.p':'Seu primeiro cliente é um hospital. Web, mobile, APIs, dados de pacientes e um legado que ninguém quer tocar. Antes de construir qualquer coisa, o time decide o que construir, o que proteger e o que arriscar.',
+  'plan.c1':'Requisitos','plan.c1s':'O que o cliente pediu. E o que ele esqueceu de pedir.',
+  'plan.c2':'Investimento em segurança','plan.c2s':'Todo controle custa algo. Escolha quando, não só o quê.',
+  'plan.c3':'As regras','plan.c3s':'Você descobre na mesa.',
+  'build.h2':'Segurança é fácil quando tempo e dinheiro são infinitos. Aqui, não são.',
+  'build.p':'Três decisões. Nenhuma resposta certa, só trade-offs. Fique de olho na barra no topo da página.',
+  'rev.h2':'Sprint review. Veja o que suas decisões fizeram.',
+  'rev.empty':'Você ainda não decidiu nada. Isso também é uma decisão.',
+  'root.k':'Root cause','root.h':'Você toma as decisões. O jogo entrega as consequências.',
+  'root.p':'Isso foi uma amostra, não o jogo. Na mesa, o time enfrenta a sprint inteira junto: requisitos, ameaças, surpresas, orçamento e um cliente que não tira o olho. Para workshops corporativos, programas de Security Champions, universidades e eventos.',
+  'root.cta1':'Leve o C&C para o seu time','root.cta4':'Falar sobre licenciamento','root.cta2':'Continue cavando','root.cta3':'Jogar a sprint de novo'
+ }
+};
+let lang=new URLSearchParams(location.search).get('lang')==='pt'||localStorage.getItem('cc_lang')==='pt'?'pt':'en';
+const enCache={};
+document.querySelectorAll('[data-k]').forEach(el=>enCache[el.dataset.k]=el.textContent);
+const tr=k=>(lang==='pt'&&T.pt[k])||enCache[k]||k;
+
+/* ── game state (narrative only; not the real game's rules) ── */
+const LV={rep:['Low','Neutral','High'],sat:['Unhappy','Neutral','Happy']};
+const LVpt={rep:['Baixa','Neutra','Alta'],sat:['Insatisfeito','Neutro','Satisfeito']};
+const S0={budget:80,rep:1,sat:1,risk:0};
+let S={...S0}; const picks={};
+
+const D=[
+ {id:'release',tag:{en:'Friday, 5:40 PM',pt:'Sexta, 17h40'},
+  q:{en:'The scanner flagged something. The demo is Monday. Release now or fix it first?',pt:'O scanner apontou algo. A demo é segunda. Lança agora ou corrige antes?'},
+  o:[
+   {l:{en:'Ship it',pt:'Lança'},fx:{sat:+1,risk:+2},
+    out:{en:'The client loved the demo. The finding is still there.',pt:'O cliente amou a demo. O achado continua lá.'},
+    rv:{en:'<b>Shipped on time</b> with a known finding in production.',pt:'<b>Entregou no prazo</b> com um achado conhecido em produção.'},bad:1},
+   {l:{en:'Fix first',pt:'Corrige antes'},fx:{budget:-15,sat:-1},
+    out:{en:'The demo slipped. Nobody will ever see what did not happen.',pt:'A demo atrasou. Ninguém nunca vai ver o que não aconteceu.'},
+    rv:{en:'<b>Fixed before release.</b> Cost money and a little patience.',pt:'<b>Corrigiu antes de lançar.</b> Custou dinheiro e um pouco de paciência.'}}
+  ]},
+ {id:'integration',tag:{en:'Client request',pt:'Pedido do cliente'},
+  q:{en:'The hospital wants a new lab integration. This sprint. No extra budget.',pt:'O hospital quer uma nova integração com o laboratório. Nesta sprint. Sem orçamento extra.'},
+  o:[
+   {l:{en:'Say yes',pt:'Aceita'},fx:{sat:+1,budget:-20,risk:+1},
+    out:{en:'One more API in the world. Did anyone model the threats?',pt:'Mais uma API no mundo. Alguém modelou as ameaças?'},
+    rv:{en:'<b>Took the integration</b> without extra budget. The attack surface grew.',pt:'<b>Aceitou a integração</b> sem orçamento extra. A superfície de ataque cresceu.'},bad:1},
+   {l:{en:'Negotiate scope',pt:'Negocia o escopo'},fx:{sat:-1,rep:+1},
+    out:{en:'The client frowned. Your architect slept well.',pt:'O cliente torceu o nariz. Seu arquiteto dormiu bem.'},
+    rv:{en:'<b>Pushed back on scope.</b> Less happy client, more respect.',pt:'<b>Negociou o escopo.</b> Cliente menos feliz, mais respeito.'}}
+  ]},
+ {id:'incident',tag:{en:'03:12 AM · Logs',pt:'03h12 · Logs'},
+  q:{en:'Strange queries against patient records. Tell the client, or contain it quietly?',pt:'Consultas estranhas nos prontuários. Avisa o cliente ou contém em silêncio?'},
+  o:[
+   {l:{en:'Tell the client',pt:'Avisa o cliente'},fx:{sat:-1,rep:+1},
+    out:{en:'A hard call at 8 AM. Trust survives hard calls.',pt:'Uma ligação difícil às 8h. Confiança sobrevive a ligações difíceis.'},
+    rv:{en:'<b>Disclosed the incident.</b> An awkward morning, a relationship intact.',pt:'<b>Comunicou o incidente.</b> Manhã desconfortável, relação intacta.'}},
+   {l:{en:'Contain quietly',pt:'Contém em silêncio'},fx:{risk:+2},
+    out:{en:'Quiet. For now.',pt:'Silêncio. Por enquanto.'},
+    rv:{en:'<b>Kept it quiet.</b> It surfaced anyway, on the news.',pt:'<b>Ficou em silêncio.</b> Veio à tona mesmo assim, no jornal.'},bad:1,late:{rep:-2}}
+  ]}
+];
+
+function setMeter(id,val,dir){
+ const el=$(id); el.textContent=val; el.classList.remove('up','down'); if(dir) el.classList.add(dir>0?'up':'down');
+ const m=el.closest('.m'); m.classList.remove('flash'); void m.offsetWidth; m.classList.add('flash');
+}
+function paintHUD(prev){
+ const lv=lang==='pt'?LVpt:LV;
+ $('budgetBar').style.width=S.budget+'%'; $('budgetSr').textContent=S.budget+'%';
+ if(prev&&prev.budget!==S.budget){const m=$('mBudget');m.classList.remove('flash');void m.offsetWidth;m.classList.add('flash');}
+ const r=$('rep'),s=$('sat');
+ if(!prev||prev.rep!==S.rep) setMeter('rep',lv.rep[S.rep],prev?S.rep-prev.rep:0); else r.textContent=lv.rep[S.rep];
+ if(!prev||prev.sat!==S.sat) setMeter('sat',lv.sat[S.sat],prev?S.sat-prev.sat:0); else s.textContent=lv.sat[S.sat];
+ $('risk').textContent='??';
+ $('risk').title=lang==='pt'?'Você não enxerga o risco. Times reais também não.':'You cannot see risk. Neither can real teams.';
+}
+function apply(fx){
+ const prev={...S};
+ for(const k in fx){S[k]=(S[k]||0)+fx[k];}
+ S.budget=Math.max(5,Math.min(100,S.budget)); S.rep=Math.max(0,Math.min(2,S.rep)); S.sat=Math.max(0,Math.min(2,S.sat));
+ paintHUD(prev);
+}
+function renderDilemmas(){
+ const box=$('dilemmas'); box.innerHTML='';
+ D.forEach((d,i)=>{
+  const el=document.createElement('div'); el.className='dl reveal'+(picks[d.id]!=null?' done in':''); el.id='dl-'+d.id;
+  const pick=picks[d.id];
+  el.innerHTML=`<span class="dl__tag">${String(i+1).padStart(2,'0')} · ${d.tag[lang]}</span><h3>${d.q[lang]}</h3>
+   <div class="dl__opts" role="group">${d.o.map((o,j)=>`<button class="opt" type="button" data-d="${d.id}" data-o="${j}" aria-pressed="${pick===j}" ${pick!=null?'disabled':''}>${o.l[lang]}</button>`).join('')}</div>
+   <p class="dl__out" aria-live="polite">${pick!=null?d.o[pick].out[lang]:''}</p>`;
+  box.appendChild(el);
+ });
+ observe();
+}
+function renderReview(){
+ const list=$('reviewList'); list.innerHTML='';
+ const done=D.filter(d=>picks[d.id]!=null);
+ $('revEmpty').style.display=done.length?'none':'';
+ done.forEach(d=>{const o=d.o[picks[d.id]];const p=document.createElement('p');p.className='rv '+(o.bad?'bad':'good');p.innerHTML=o.rv[lang];list.appendChild(p);});
+ if(done.length===D.length){
+  const p=document.createElement('p');p.className='rv';
+  const risky=S.risk>=3;
+  p.innerHTML=lang==='pt'
+   ?(risky?'<b>Risco acumulado: alto.</b> Você não viu porque o medidor mostrava ??. Na mesa, ele aparece na pior hora.':'<b>Risco acumulado: sob controle.</b> Custou caro. Valeu? Essa é a discussão que o jogo provoca.')
+   :(risky?'<b>Accumulated risk: high.</b> You did not see it because the meter said ??. At the table, it shows up at the worst time.':'<b>Accumulated risk: under control.</b> It was expensive. Worth it? That is the conversation the game starts.');
+  list.appendChild(p);
+ }
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.opt'); if(b){
+  const d=D.find(x=>x.id===b.dataset.d), j=+b.dataset.o; if(picks[d.id]!=null) return;
+  picks[d.id]=j; apply(d.o[j].fx);
+  if(d.o[j].late){ setTimeout(()=>apply(d.o[j].late),2600); }
+  renderDilemmas(); renderReview();
+  track('sprint0_decision',{dilemma:d.id,option:j});
+  return;
+ }
+ const cta=e.target.closest('[data-cta]'); if(cta){const h=cta.getAttribute('href')||'';track('cta_click',{cta_id:cta.dataset.cta,cta_text:(cta.textContent||'').trim(),is_mailto:h.indexOf('mailto:')===0,decisions_made:Object.keys(picks).length});}
+ const ev=e.target.closest('[data-ev]'); if(ev) track('sprint0_'+ev.dataset.ev);
+});
+$('replay').addEventListener('click',()=>{for(const k in picks) delete picks[k]; S={...S0}; paintHUD(); renderDilemmas(); renderReview(); $('build').scrollIntoView({behavior:RM?'auto':'smooth'});});
+
+function setLang(l){
+ lang=l; localStorage.setItem('cc_lang',l); document.documentElement.lang=l==='pt'?'pt-BR':'en';
+ document.querySelectorAll('.lang').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+ document.querySelectorAll('[data-k]').forEach(el=>el.textContent=tr(el.dataset.k));
+ paintHUD(); renderDilemmas(); renderReview(); phaseLabel(); render(curT,true);
+ track('sprint0_lang',{lang:l});
+}
+document.querySelectorAll('.lang').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+
+/* ── phase label in HUD ── */
+const PH={top:{en:'Sprint 0 · Onboarding',pt:'Sprint 0 · Onboarding'},plan:{en:'01 · Plan',pt:'01 · Plan'},build:{en:'02 · Build',pt:'02 · Build'},review:{en:'03 · Review',pt:'03 · Review'}};
+let curPhase='top';
+function phaseLabel(){$('phase').textContent=PH[curPhase][lang];}
+const phObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){curPhase=e.target.id;phaseLabel();track('sprint0_phase',{phase:curPhase});}}),{rootMargin:'-45% 0px -50% 0px'});
+['top','plan','build','review'].forEach(id=>phObs.observe($(id)));
+
+/* ── reveal on scroll ── */
+const rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target);}}),{threshold:.15});
+function observe(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>RM?el.classList.add('in'):rvObs.observe(el));}
+
+/* ── the box, driven by scroll ── */
+const CAPS=[
+ [0,'','',''],
+ [1.1,{en:'01 · Perimeter',pt:'01 · Perímetro'},{en:'The sleeve comes off.',pt:'A luva sai.'},{en:'First barrier removed.',pt:'Primeira barreira removida.'}],
+ [3.3,{en:'02 · Integrity',pt:'02 · Integridade'},{en:'Seal CC-00001.',pt:'Selo CC-00001.'},{en:'Once it breaks, there is no going back.',pt:'Rompeu, não tem volta.'}],
+ [4.4,{en:'03 · Access',pt:'03 · Acesso'},{en:'Including opening this box.',pt:'Inclusive abrir esta caixa.'},{en:'Read the inside of the lid.',pt:'Leia o lado de dentro da tampa.'}],
+ [6.6,{en:'04 · Contract',pt:'04 · Contrato'},{en:'Something is waiting for you.',pt:'Tem algo esperando por você.'},{en:'The rest stays in the box. Players only.',pt:'O resto fica na caixa. Só para jogadores.'}],
+ [8.7,'','','']
+];
+const TMAX=10; let curT=-1;
+function render(t,force){
+ if(!force&&Math.abs(t-curT)<.001) return; curT=t;
+ const vw=innerWidth,vh=innerHeight;
+ document.querySelector('.scene').style.setProperty('--s',Math.min(1.4,vw/760,vh/620,(Math.min(vw,1440)*.42)/520).toFixed(3));
+ const rz=L(-28,-12,cl(t/9)), rx=L(56,48,seg(t,4,9)), ty=L(30,80,seg(t,6,9));
+ const sc=parseFloat(getComputedStyle(document.querySelector('.scene')).getPropertyValue('--s'))||1;
+ const tx=vw>900?L(Math.min(Math.min(vw,1440)*.27,vw/2-320*sc-30)/sc,0,seg(t,.4,2.2)):0, ty0=vw>900?L(-(vh*.04+30)/sc,0,seg(t,.4,2.2)):L(110,0,seg(t,.4,2.2));
+ $('world').style.transform=`translate(${tx}px,${ty+ty0}px) rotateX(${rx}deg) rotateZ(${rz}deg)`;
+ const s=seg(t,1,2.9);
+ $('sleeve').style.transform=`translateX(${s*820}px)`; $('sleeve').style.opacity=1-cl((t-2.5)/.4);
+ const k=seg(t,3.3,4.1);
+ $('sealA').style.transform=`translate(${-k*16}px,${k*8}px) rotate(${-k*28}deg)`;
+ $('sealB').style.transform=`translate(${k*16}px,${k*12}px) rotate(${k*32}deg)`;
+ const o=seg(t,4.3,6.3), lift=Math.sin(Math.PI*cl((t-4.3)/2))*18;
+ $('lid').style.transform=`translateZ(${84+lift}px) rotateX(${o*108}deg)`;
+ $('glow').style.opacity=seg(t,5,7);
+ const tk=seg(t,6.8,8.6);
+ $('tk3').style.transform=`translateZ(${L(4,230,tk)}px) translateY(${tk*40}px) rotateX(${-tk*50}deg) scale(${1+tk*.5})`;
+ $('tk3').style.opacity=1-seg(t,8.5,9.1);
+ const fin=seg(t,8.6,9.4);
+ const tkt=$('ticket'); tkt.style.opacity=fin; tkt.style.transform=`translate(-50%,${L(-30,-50,fin)}%)`; tkt.classList.toggle('on',fin>.9);
+ $('copy').style.opacity=1-seg(t,.6,1.3);
+ $('hint').style.opacity=1-seg(t,.3,.9);
+ let c=CAPS[0]; for(const x of CAPS) if(t>=x[0]) c=x;
+ $('capn').textContent=c[1]?c[1][lang]:''; $('capt').textContent=c[2]?c[2][lang]:''; $('caps').textContent=c[3]?c[3][lang]:'';
+ $('cap').style.opacity=c[1]?1:0;
+ $('prog').style.width=(cl(t/TMAX)*100)+'%';
+ if(t>=6.6&&!render.seen){render.seen=1;track('sprint0_box_opened');}
+}
+const hero=$('top');
+function onScroll(){
+ const r=hero.getBoundingClientRect();
+ const p=cl(-r.top/(r.height-innerHeight));
+ render(p*TMAX);
+}
+const q=new URLSearchParams(location.search);
+paintHUD(); renderDilemmas(); renderReview(); observe();
+if(lang==='pt') setLang('pt');
+if(q.has('t')){ render(parseFloat(q.get('t')),true); }
+else if(RM){ render(9.6,true); }
+else{
+ let raf=0; addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;onScroll();});},{passive:true});
+ addEventListener('resize',()=>render(curT,true)); onScroll();
+}
+})();
+</script>
+</body>
+</html>

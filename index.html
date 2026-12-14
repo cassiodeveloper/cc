@@ -134,11 +134,26 @@
 	}
 	</script>
 
+	<!-- A/B: a = this landing (control, indexed), b = /sprint0/ (noindex). Sticky per browser.
+	     Force with ?ab=a or ?ab=b. Bots, internal navigation and #anchors never redirect. -->
+	<script>
+	(function(){var v='a';try{
+		var q=new URLSearchParams(location.search),k='cc_ab',f=q.get('ab'),first=false;
+		v=(f==='a'||f==='b')?f:localStorage.getItem(k);
+		if(v!=='a'&&v!=='b'){v=Math.random()<0.5?'a':'b';first=true;}
+		localStorage.setItem(k,v);if(first)sessionStorage.setItem('cc_ab_new','1');
+		var bot=/bot|crawl|spider|slurp|lighthouse|preview|headless/i.test(navigator.userAgent);
+		var internal=document.referrer&&document.referrer.indexOf(location.origin)===0;
+		if(v==='b'&&!bot&&!location.hash&&(!internal||f==='b')){location.replace('/sprint0/'+location.search);}
+	}catch(e){}window.CC_AB=v;})();
+	</script>
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-6Y0SSLFHJB"></script>
 	<script>
 		window.dataLayer = window.dataLayer || [];
 		function gtag(){dataLayer.push(arguments);}
 		gtag('js', new Date());
+		gtag('set', {ab_variant: window.CC_AB, page_variant: 'landing'});
+		gtag('set', 'user_properties', {ab_variant: window.CC_AB});
 		gtag('config', 'G-6Y0SSLFHJB');
 	</script>
   <!-- Google Analytics 4 (propriedade compartilhada cassiodeveloper.com.br) -->
@@ -148,6 +163,7 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-NL5R9VPGV9');
+    if(sessionStorage.getItem('cc_ab_new')){sessionStorage.removeItem('cc_ab_new');gtag('event','ab_assign',{ab_variant:window.CC_AB});}
     document.addEventListener('click', function(e){
       var a = e.target.closest && e.target.closest('a[href*="calendar.app.google"]');
       if(!a) return;
@@ -160,7 +176,7 @@
 
 	<header class="nav" id="nav">
 		<div class="wrap nav__inner">
-			<a class="nav__brand" href="#top" aria-label="Codes &amp; Consequences — home">
+			<a class="nav__brand" href="#top" aria-label="Codes &amp; Consequences home">
 				<img src="img/mark.png" alt="" width="681" height="427" />
 				<span class="nav__wordmark" aria-hidden="true">Codes &amp; <em>Consequences</em></span>
 			</a>
@@ -168,11 +184,11 @@
 			<nav class="nav__links" aria-label="Primary">
 				<a href="#game" data-i18n="nav.game">The Game</a>
 				<a href="#decisions" data-i18n="nav.decisions">Decisions</a>
-				<a href="#learn" data-i18n="nav.learn">What Teams Learn</a>
-				<a href="#audience" data-i18n="nav.audience">Who It's For</a>
+				<a href="#experience" data-i18n="nav.experience">Experience</a>
 				<a href="#usecases" data-i18n="nav.usecases">Use Cases</a>
 				<a href="#creator" data-i18n="nav.creator">Creator</a>
 				<a href="#faq" data-i18n="nav.faq">FAQ</a>
+				<a href="/discover/" data-cta="nav_discover" data-i18n="nav.discover">Discover</a>
 			</nav>
 
 			<div class="nav__actions">
@@ -210,7 +226,7 @@
 
 				<div class="hero__art" aria-hidden="true">
 					<div class="fan">
-						<div class="card card--req"><span class="card__tag" data-i18n="hero.card1">Requirement</span><span class="card__mark">?</span></div>
+						<div class="card card--req"><span class="card__tag" data-i18n="hero.card1">Feature</span><span class="card__mark">?</span></div>
 						<div class="card card--thr"><span class="card__tag" data-i18n="hero.card2">Threat</span><span class="card__mark">!</span></div>
 						<div class="card card--sur"><span class="card__tag" data-i18n="hero.card3">Surprise</span><span class="card__mark">&#8264;</span></div>
 					</div>
@@ -227,7 +243,7 @@
 				</div>
 				<div class="sec__body prose">
 					<p data-i18n="game.p1">C&amp;C simulates the development of a digital product inside a company. Teams have to ship a system while balancing delivery speed, security investment, business requirements, architecture, quality, cost and risk.</p>
-					<p data-i18n="game.p2">Save on security and you may ship faster — and inherit vulnerabilities, incidents and lost trust. Over-invest in controls without business context and you may protect a product that arrives too late to matter.</p>
+					<p data-i18n="game.p2">Save on security and you may ship faster, and inherit vulnerabilities, incidents and lost trust. Over-invest in controls without business context and you may protect a product that arrives too late to matter.</p>
 					<p class="pull" data-i18n="game.pull">There is no perfect line. That is the point.</p>
 					<p data-i18n="game.p3">Security does not happen in isolation. It is decided in architecture, in requirements, in deadlines, in budgets and in the conversations a team either has or avoids.</p>
 				</div>
@@ -242,7 +258,7 @@
 					<h2 data-i18n="mission.h2">Build a hospital management system. Don't break the hospital.</h2>
 				</div>
 				<div class="sec__body prose">
-					<p data-i18n="mission.p1">Players take responsibility for a digital product in healthcare — web and mobile applications, APIs, patient data, authentication, integrations, administrative features and the infrastructure underneath.</p>
+					<p data-i18n="mission.p1">The first client is a hospital. Players take responsibility for its digital product: web and mobile applications, APIs, patient data, authentication, integrations, administrative features and the infrastructure underneath. And a legacy system nobody wants to touch.</p>
 					<p data-i18n="mission.p2">The setting raises the stakes. Consequences do not land on a scoreboard; they land on people.</p>
 					<ul class="stakes">
 						<li data-i18n="mission.s1">Patient privacy</li>
@@ -252,7 +268,7 @@
 						<li data-i18n="mission.s5">User trust</li>
 						<li data-i18n="mission.s6">Business continuity</li>
 					</ul>
-					<p data-i18n="mission.p3">You are not collecting points. You are building a system that has to work, ship, and stay safe — without running the company into the ground or losing the client along the way.</p>
+					<p data-i18n="mission.p3">You are not collecting points. You are building a system that has to work, ship, and stay safe, without running the company into the ground or losing the client along the way.</p>
 				</div>
 			</div>
 		</section>
@@ -285,8 +301,8 @@
 				</div>
 				<div class="grid grid--4">
 					<article class="tile">
-						<h3 data-i18n="ins.t1h">Requirement cards</h3>
-						<p data-i18n="ins.t1p">Functional, non-functional, security, architectural, regulatory and operational demands — all competing for the same budget.</p>
+						<h3 data-i18n="ins.t1h">Feature cards</h3>
+						<p data-i18n="ins.t1p">What the client asked for. Functional, security, architectural, regulatory and operational demands, all competing for the same budget.</p>
 					</article>
 					<article class="tile">
 						<h3 data-i18n="ins.t2h">Threat cards</h3>
@@ -298,12 +314,41 @@
 					</article>
 					<article class="tile">
 						<h3 data-i18n="ins.t4h">Security investments</h3>
-						<p data-i18n="ins.t4p">Threat modeling, code review, SAST, DAST, SCA, secrets management, logging, hardening, API security, training, Security Champions, incident response.</p>
+						<p data-i18n="ins.t4p">Controls cost money and take time to pay off. Which ones, when, and what you skip to afford them is where the table argues the most.</p>
 					</article>
 				</div>
 				<p class="veil">
-					<span data-i18n="ins.veil">The board, the rules and the full decks are revealed at the table.</span>
+					<span data-i18n="ins.veil">There is also a learning deck for the debrief. The board, the rules and the full decks are revealed at the table.</span>
 					<a href="#contact" data-cta="inside_reveal" data-i18n="ins.veilcta">Ask about a session →</a>
+				</p>
+			</div>
+		</section>
+
+		<!-- ── Unboxing / experience ───────────────────────────── -->
+		<section class="sec" id="experience">
+			<div class="wrap">
+				<div class="sec__split">
+				<div class="sec__head">
+					<p class="kicker" data-i18n="exp.kicker">The Experience</p>
+					<h2 data-i18n="exp.h2">Every decision has consequences. Including opening this box.</h2>
+				</div>
+				<div class="sec__body prose">
+					<p data-i18n="exp.p">The game starts before the first move. A sealed box, a numbered seal and a ticket from a hospital that needs your team. What happens next stays at the table.</p>
+				</div>
+				</div>
+				<div class="exp__grid">
+					<figure class="exp__film">
+						<video src="media/cc-unboxing.mp4" poster="media/unboxing-poster.jpg" muted playsinline loop autoplay preload="metadata" aria-label="Codes &amp; Consequences box being opened"></video>
+						<figcaption data-i18n="exp.f1">Layer by layer. The seal breaks once.</figcaption>
+					</figure>
+					<figure class="exp__film">
+						<video class="exp__ticket" src="media/cc-ticket-0001-en.mp4" poster="media/ticket-poster.jpg" muted playsinline loop autoplay preload="metadata" aria-label="Ticket #0001 envelope being opened"></video>
+						<figcaption data-i18n="exp.f2">Ticket #0001. Priority: high. Status: open.</figcaption>
+					</figure>
+				</div>
+				<p class="veil">
+					<span data-i18n="exp.veil">Five layers. Five secrets. No rules revealed.</span>
+					<a href="/discover/" data-cta="experience_discover" data-i18n="exp.cta">Discover what's inside →</a>
 				</p>
 			</div>
 		</section>
@@ -326,7 +371,7 @@
 					</article>
 					<article class="tile tile--num">
 						<h3 data-i18n="learn.t3h">Risk stops being abstract</h3>
-						<p data-i18n="learn.t3p">Participants argue about accepting, treating and transferring risk — then live with what they chose.</p>
+						<p data-i18n="learn.t3p">Participants argue about accepting, treating and transferring risk, then live with what they chose.</p>
 					</article>
 					<article class="tile tile--num">
 						<h3 data-i18n="learn.t4h">Timing matters</h3>
@@ -350,7 +395,7 @@
 				<div class="sec__head">
 					<p class="kicker" data-i18n="who.kicker">Who Is It For</p>
 					<h2 data-i18n="who.h2">Built for the people who have to live with the decision.</h2>
-					<p class="sec__head-note" data-i18n="who.note">Participants do not need to be security experts. Mixed tables work best — that is where the argument is.</p>
+					<p class="sec__head-note" data-i18n="who.note">Participants do not need to be security experts. Mixed tables work best. That is where the argument is.</p>
 				</div>
 				<div class="sec__body">
 					<div class="groups">
@@ -420,7 +465,7 @@
 				</div>
 				<ul class="why">
 					<li><h3 data-i18n="why.i1h">Built by an AppSec practitioner</h3><p data-i18n="why.i1p">Grounded in real work with application security, software engineering, DevSecOps and corporate programs.</p></li>
-					<li><h3 data-i18n="why.i2h">Security inside business context</h3><p data-i18n="why.i2p">Participants balance security against deadline, budget, quality and customer satisfaction — the way it actually happens.</p></li>
+					<li><h3 data-i18n="why.i2h">Security inside business context</h3><p data-i18n="why.i2p">Participants balance security against deadline, budget, quality and customer satisfaction, the way it actually happens.</p></li>
 					<li><h3 data-i18n="why.i3h">Consequences you can see</h3><p data-i18n="why.i3p">Every choice changes the state of the game. Nothing is theoretical for long.</p></li>
 					<li><h3 data-i18n="why.i4h">Collaborative by design</h3><p data-i18n="why.i4p">The game rewards debate, negotiation and teams that talk to each other.</p></li>
 					<li><h3 data-i18n="why.i5h">Works at any maturity level</h3><p data-i18n="why.i5p">Usable with students, experienced developers, security professionals and leadership.</p></li>
@@ -439,9 +484,9 @@
 					<h2 data-i18n="cre.h2">Cássio Batista Pereira</h2>
 				</div>
 				<div class="sec__body prose">
-					<p data-i18n="cre.p1">Application Security specialist, professor, writer, podcaster and speaker, with around two decades in technology and security — and a background in software development and architecture before that.</p>
+					<p data-i18n="cre.p1">Application Security specialist, professor, writer, podcaster and speaker, with around two decades in technology and security, and a background in software development and architecture before that.</p>
 					<p data-i18n="cre.p2">He works across Application Security, Secure Software Development, DevSecOps, Threat Modeling, Security Champions programs, vulnerability management, and security education and awareness. He builds training, initiatives and products that pull security, engineering and business closer together.</p>
-					<p data-i18n="cre.p3">C&amp;C comes out of that practice. The game is built on decisions he has watched teams get right — and get wrong.</p>
+					<p data-i18n="cre.p3">C&amp;C comes out of that practice. The game is built on decisions he has watched teams get right, and get wrong.</p>
 					<p class="prose__link">
 						<a href="https://cassiodeveloper.com.br/en" target="_blank" rel="noopener" data-cta="creator_site" data-i18n="cre.link">cassiodeveloper.com.br →</a>
 					</p>
@@ -590,5 +635,21 @@
 
 	<script src="js/i18n.js"></script>
 	<script src="js/site.js"></script>
+	<script>
+	/* Ticket video follows the page language (EN default). */
+	(function(){var v=document.querySelector('.exp__ticket');if(!v)return;
+	function sync(){var pt=(document.documentElement.getAttribute('lang')||'').toLowerCase().indexOf('pt')===0;var src='media/cc-ticket-0001-'+(pt?'pt':'en')+'.mp4';if(v.getAttribute('src')!==src){v.setAttribute('src',src);var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){});}}
+	sync();new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+	/* Analytics for the experience videos: play, 25/50/75%, complete. */
+	document.querySelectorAll('#experience video').forEach(function(x,i){var name=i===0?'unboxing':'ticket',marks={};
+	function t(ev,p){if(typeof window.gtag==='function')window.gtag('event',ev,Object.assign({video:name,source_page:'home',language:document.documentElement.getAttribute('lang')},p||{}));}
+	x.addEventListener('play',function(){t('experience_video_play');});
+	var lastT=0;x.addEventListener('timeupdate',function(){if(!x.duration)return;if(x.currentTime<lastT-1&&lastT/x.duration>.9){t('experience_video_complete',{looped:true});marks={};}lastT=x.currentTime;var pc=Math.floor(x.currentTime/x.duration*4)*25;if(pc>0&&pc<100&&!marks[pc]){marks[pc]=1;t('experience_video_progress',{percent:pc});}});
+	x.addEventListener('ended',function(){t('experience_video_complete');});
+	x.addEventListener('click',function(){t('experience_video_click');});});
+	if('IntersectionObserver' in window){var seenExp=false;new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting&&!seenExp){seenExp=true;if(typeof window.gtag==='function')window.gtag('event','experience_section_view',{source_page:'home'});o.disconnect();}});},{threshold:.4}).observe(document.getElementById('experience'));}
+	if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('#experience video').forEach(function(x){x.removeAttribute('autoplay');x.pause();x.controls=true;});}
+	})();
+	</script>
 </body>
 </html>

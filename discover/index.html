@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discover · Codes &amp; Consequences</title>
+<meta name="description" content="Codes & Consequences is an Application Security board game. Open the ticket, face the dilemmas and find the bug. Every decision has consequences.">
+<meta property="og:title" content="Codes & Consequences · Discover">
+<meta property="og:description" content="Open the ticket. Face the dilemmas. Find the bug. Every decision has consequences.">
+<meta property="og:image" content="https://codesandconsequences.com/img/og-image.png">
+<meta property="og:url" content="https://codesandconsequences.com/discover/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://codesandconsequences.com/discover/">
+<link rel="alternate" hreflang="en" href="https://codesandconsequences.com/discover/">
+<link rel="alternate" hreflang="pt-BR" href="https://codesandconsequences.com/discover/?lang=pt">
+<link rel="alternate" hreflang="x-default" href="https://codesandconsequences.com/discover/">
+<meta property="og:site_name" content="Codes &amp; Consequences">
+<meta name="twitter:title" content="Codes &amp; Consequences · Discover">
+<meta name="twitter:description" content="Open the ticket. Face the dilemmas. Find the bug. Every decision has consequences.">
+<link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+<meta name="theme-color" content="#0A0A09">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6Y0SSLFHJB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());try{var cab=localStorage.getItem('cc_ab');if(cab){gtag('set',{ab_variant:cab});gtag('set','user_properties',{ab_variant:cab});}}catch(e){}gtag('config','G-6Y0SSLFHJB');gtag('config','G-NL5R9VPGV9');</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@codesnconseqs">
+<meta name="twitter:image" content="https://codesandconsequences.com/img/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto+Slab:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  classified, dry, confident: a security incident you are allowed to peek at
+   IDEA   defense in depth: the page is the box, each layer must be opened to reach the next
+   PICTURE the unboxing film, the sealed Ticket #0001, face-down decks, a trail of 48 ants
+   COLOUR  box black ground, paper white, logo red #D0021B and blue #0066BA, gold #F2C700 only for seals and secrets
+   TYPE / LAYOUT  Roboto Slab titles, Inter body, system mono for system text (same as the landing); one screen per layer, layer rail */
+:root{color-scheme:dark;--bg:#0A0A09;--panel:#161613;--line:#26261F;--olive:#AAB600;--ink:#F5F5F2;--mute:#A3A3A0;--red:#D0021B;--red2:#FF4D5B;--blue:#0066BA;--gold:#F2C700;--paper:#F4F2EC}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Inter',-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip;
+ background-image:repeating-linear-gradient(45deg,rgba(242,199,0,.035) 0 1px,transparent 1px 26px),repeating-linear-gradient(-45deg,rgba(242,199,0,.035) 0 1px,transparent 1px 26px)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.serif,h1,h2,h3{font-family:'Roboto Slab',Georgia,serif;font-weight:800;line-height:1.08;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.shell{min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto}
+header{display:flex;align-items:center;gap:16px;padding:14px max(4vw,16px);border-bottom:1px solid var(--line);background:rgba(11,11,12,.85);backdrop-filter:blur(6px);position:sticky;top:0;z-index:5}
+header img{height:54px;width:auto;margin-block:-6px}
+header .sp{flex:1}
+.pill{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:40px;font-size:13px}
+.pill[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+#score{font-size:13px;color:var(--mute);white-space:nowrap}
+#score b{color:var(--gold)}
+nav.rail{display:flex;gap:6px;padding:10px max(4vw,16px);border-top:1px solid var(--line);overflow-x:auto;background:rgba(11,11,12,.92);position:sticky;bottom:0;z-index:5}
+nav.rail button{flex:1 0 auto;background:transparent;border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:48px;text-align:left;font-size:13px;color:var(--mute)}
+nav.rail button small{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;opacity:.75}
+nav.rail button[aria-current=true]{border-color:var(--ink);color:var(--ink);background:#18181b}
+nav.rail button.locked small::after{content:' 🔒︎'}
+main{position:relative}
+section.layer{display:none;padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto;animation:in .5s ease both}
+section.layer.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.kicker{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--olive);margin-bottom:14px}
+h1{font-size:clamp(38px,6vw,64px)}
+h2{font-size:clamp(30px,4.2vw,48px)}
+h1 em,h2 em{font-style:normal;color:var(--gold)}
+.lead{font-size:17px;color:#D6D6D2;max-width:60ch;margin:18px 0 0}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:24px;background:var(--gold);color:#0A0A09;border:1px solid var(--gold);border-radius:2px;padding:13px 20px;min-height:48px;font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:hover{border-color:var(--gold)}.btn.ghost:hover{color:var(--gold)}
+.btn.red{background:var(--gold);color:#0A0A09}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.film{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0b0b0c;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.film video{display:block;width:100%;height:auto}
+.film .tag{position:absolute;left:14px;top:12px;font-size:12px;color:var(--mute)}
+.redact{background:#0b0b0c;color:transparent;border-radius:2px;padding:0 .2em;cursor:not-allowed;user-select:none;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.paper .redact{background:#111}
+/* ticket */
+.env{position:relative;aspect-ratio:504/356;background:var(--paper);color:#111;border-radius:6px;padding:7% 7%;box-shadow:0 30px 80px rgba(0,0,0,.6);border-top:10px solid var(--red)}
+.env h3{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:clamp(20px,3vw,30px);letter-spacing:.02em}
+.env dl{display:grid;grid-template-columns:8.5em 1fr;gap:4px 12px;margin:16px 0 0;font-size:14px}
+.env dt{color:#777}.env dd{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.seal{position:absolute;right:6%;bottom:12%;transform:rotate(-8deg);background:var(--red);color:#fff;border:0;border-radius:3px;padding:10px 16px;font:600 13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;box-shadow:0 6px 16px rgba(208,2,27,.35);min-height:44px}
+.seal:hover{transform:rotate(-8deg) scale(1.04)}
+@media(max-width:600px){.env{aspect-ratio:auto;padding:24px 20px 20px}.seal{position:static;display:block;margin:18px 0 0 auto;transform:rotate(-4deg)}.seal:hover{transform:rotate(-4deg)}}
+.paper{background:#fff;color:#1a1a1a;border-radius:4px;padding:clamp(18px,3vw,32px);border-top:6px solid var(--red);box-shadow:0 30px 80px rgba(0,0,0,.6);font-size:15px}
+.paper p{margin:0 0 12px}
+.paper .meta{font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#555;margin-bottom:14px}
+.ps{font-family:'Roboto Slab',Georgia,serif;font-style:italic;color:var(--red)}
+[hidden]{display:none!important}
+/* dilemmas */
+.dil{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,36px)}
+.dil h3{font-size:clamp(26px,3.4vw,38px)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.opt{background:#0e0e10;border:1px solid var(--line);border-radius:12px;padding:16px;min-height:64px;text-align:left;font-size:16px}
+.opt:hover{border-color:var(--mute)}
+.opt[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.log{margin-top:20px;font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--mute);min-height:5.2em}
+.log .ok{color:#AAB600}.log .bad{color:var(--red2)}
+.steps{display:flex;gap:6px;margin-top:18px}
+.steps i{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.steps i.done{background:var(--gold)}
+/* decks */
+.decks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.4vw,28px);margin-top:28px;max-width:860px}
+@media(max-width:640px){.decks{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.card{perspective:1200px;aspect-ratio:63/88;background:none;border:0;padding:0}
+.card .in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.card.flip .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;display:flex;flex-direction:column;padding:8% 9%;text-align:left}
+.back{background:#09090a;border:1px solid #2c2c2f;background-image:repeating-linear-gradient(45deg,rgba(242,199,0,.09) 0 1px,transparent 1px 16px),repeating-linear-gradient(-45deg,rgba(242,199,0,.09) 0 1px,transparent 1px 16px);align-items:center;justify-content:center;gap:12px}
+.back img{width:58%}
+.back span{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--gold)}
+.front{transform:rotateY(180deg);background:var(--paper);color:#111;gap:10px}
+.front .band{margin:-9% -10% 0;padding:9% 10% 7%;color:#fff;font:600 12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.front h4{font:700 clamp(17px,2vw,22px)/1.1 'Roboto Slab',Georgia,serif;margin:6px 0 0}
+.front .bars{display:grid;gap:7px;margin-top:6px}
+.front .bars i{display:block;height:10px;background:#111;border-radius:2px}
+.front .stamp{margin-top:auto;align-self:flex-start;border:2px solid var(--red);color:var(--red);font:600 11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:4px 8px;transform:rotate(-6deg)}
+/* root cause */
+.trail{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;margin-top:26px;padding:16px;border:1px solid var(--line);border-radius:14px;background:#0e0e10}
+@media(max-width:600px){.trail{grid-template-columns:repeat(8,minmax(0,1fr))}}
+.ant{background:none;border:0;padding:2px;min-height:30px;border-radius:6px}
+.ant svg{width:100%;height:auto;display:block}
+.ant.b0 svg{color:#3a3a40}.ant.b1 svg{color:var(--gold)}
+.ant.found{outline:2px solid var(--red2)}
+.secrets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:22px}
+@media(max-width:600px){.secrets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sec{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--mute)}
+.sec.got{border-style:solid;border-color:var(--gold);color:var(--gold)}
+.antlink{margin-top:4px}
+.hints{margin-top:22px;border:1px solid var(--line);border-radius:12px;background:#0e0e10;padding:4px 18px}
+.hints summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--gold)}
+.hints ol{margin:4px 0 16px;padding-left:1.3em;display:grid;gap:10px;color:#D6D6D2}
+.hints b{color:var(--ink)}.hints code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--gold);background:#1a1a17;padding:1px 6px;border-radius:4px}
+.cta{margin-top:40px;padding:clamp(22px,4vw,44px);border-radius:18px;background:linear-gradient(135deg,#1a0508,#0b0b0c 60%);border:1px solid #3a1218}
+footer{padding:14px max(4vw,16px) 4px;font-size:13px;color:#77777b;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+footer button{background:none;border:0;color:#77777b;padding:6px 0;font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* terminal */
+#term{position:fixed;inset:auto 16px 86px auto;width:min(560px,calc(100vw - 32px));height:min(360px,60vh);background:#060607;border:1px solid #333;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.7);display:flex;flex-direction:column;z-index:20;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+#term .bar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid #222;color:var(--mute);font-size:12px}
+#term .bar button{background:none;border:0;color:var(--mute);min-height:32px;min-width:32px}
+#out{flex:1;overflow:auto;padding:10px 12px;white-space:pre-wrap;color:#D6D6D2}
+#term form{display:flex;gap:8px;padding:8px 12px;border-top:1px solid #222}
+#term input{flex:1;background:transparent;border:0;color:var(--ink);font:16px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;outline:none}
+#toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);background:var(--gold);color:#0b0b0c;padding:10px 16px;border-radius:10px;font:600 14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;z-index:30;opacity:0;pointer-events:none;transition:opacity .3s;max-width:calc(100vw - 32px)}
+#toast.on{opacity:1}
+#clear{position:fixed;inset:0;background:rgba(5,5,6,.92);z-index:40;display:flex;align-items:center;justify-content:center;padding:20px}
+#clear .box{max-width:560px;text-align:center;border:1px solid var(--gold);border-radius:18px;padding:36px 28px;background:#0b0b0c}
+#clear img{width:120px}
+/* large monitors: wider blocks, bigger type and films */
+@media(min-width:1400px){
+ section.layer{max-width:min(2100px,96vw);padding-inline:3vw}
+ .grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr)}
+ h1{font-size:clamp(56px,3.5vw,84px)}
+ h2{font-size:clamp(44px,2.8vw,64px)}
+ .lead{font-size:clamp(18px,1.15vw,22px)}
+ .note,.kicker{font-size:14px}
+ .btn{font-size:17px;padding:15px 24px;min-height:54px}
+ .dil h3{font-size:clamp(34px,2.4vw,48px)}
+ .opt{font-size:18px;padding:20px}
+ .log{font-size:16px}
+ .decks{max-width:min(1400px,72vw)}
+ .front h4{font-size:clamp(22px,1.5vw,30px)}
+ .back span,.front .band{font-size:14px}
+ .env h3{font-size:clamp(30px,2.2vw,48px)}
+ .env dl{font-size:clamp(16px,1.05vw,22px);grid-template-columns:9em 1fr}
+ .seal{font-size:clamp(13px,.8vw,17px)}
+ .paper{font-size:17px}
+ .trail{gap:8px;padding:22px}
+ .sec{font-size:14px}
+ .hints{font-size:17px}
+ nav.rail button{font-size:15px}
+ header img{height:64px}
+ main{display:flex;flex-direction:column;justify-content:center}
+ section.layer{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+  <a href="/" aria-label="Codes &amp; Consequences home" data-cta="discover_home"><img src="/img/logo-dark.png" alt="Codes &amp; Consequences"></a>
+  <span class="sp"></span>
+  <span id="score" class="mono" aria-live="polite"></span>
+  <button class="pill mono" id="lang" type="button" aria-label="Language">PT-BR</button>
+</header>
+
+<main id="main">
+<!-- 0 · perimeter -->
+<section class="layer" id="perimeter" data-i="0">
+  <div class="grid">
+    <div>
+      <div class="kicker" data-t="k0"></div>
+      <h1 data-h="h0"></h1>
+      <p class="lead" data-t="l0"></p>
+      <div class="row"><button class="btn" data-go="1" data-t="b0"></button><a class="btn ghost" href="mailto:cassio@cassiobp.com.br?subject=Codes%20%26%20Consequences%20%E2%80%94%20Session%20request" data-cta="discover_hero_session" data-t="ctaA"></a></div>
+      <p class="note" data-t="n0"></p>
+    </div>
+    <div class="film"><span class="tag mono">/unboxing</span>
+      <video id="vBox" src="/media/cc-unboxing.mp4" poster="/media/unboxing-poster.jpg" muted playsinline loop autoplay preload="metadata" aria-label="Unboxing animation"></video></div>
+  </div>
+</section>
+
+<!-- 1 · ticket -->
+<section class="layer" id="ticket" data-i="1">
+  <div class="grid">
+    <div>
+      <div class="kicker" data-t="k1"></div>
+      <h2 data-h="h1"></h2>
+      <p class="lead" data-t="l1"></p>
+      <p class="note" data-t="n1"></p>
+    </div>
+    <div>
+      <div class="env" id="env">
+        <h3>TICKET #0001</h3>
+        <dl>
+          <dt>Requester</dt><dd>Hospital <span class="redact" id="hosp" title="">████████</span></dd>
+          <dt>Category</dt><dd>New features · Patient data</dd>
+          <dt>Priority</dt><dd style="color:var(--red)">HIGH</dd>
+          <dt>Status</dt><dd style="color:var(--blue)" id="status">OPEN</dd>
+        </dl>
+        <button class="seal" id="seal" type="button">CONFIDENTIAL · PATIENT DATA</button>
+      </div>
+      <div class="film" id="tFilm" hidden><span class="tag mono">/ticket-0001</span>
+        <video id="vTicket" muted playsinline preload="none" aria-label="Ticket envelope opening"></video></div>
+      <div class="paper" id="letter" hidden style="margin-top:18px">
+        <div class="meta" data-t="lm"></div>
+        <p data-t="lp1"></p><p data-t="lp2"></p>
+        <p class="ps" data-t="lps"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · dilemmas -->
+<section class="layer" id="dilemmas" data-i="2">
+  <div class="kicker" data-t="k2"></div>
+  <h2 data-h="h2"></h2>
+  <p class="lead" data-t="l2"></p>
+  <div class="dil" style="margin-top:26px">
+    <div class="mono note" id="dN" style="margin:0 0 10px"></div>
+    <h3 id="dQ"></h3>
+    <div class="opts" id="dO"></div>
+    <div class="log" id="dL" aria-live="polite"></div>
+    <div class="steps" id="dS"></div>
+    <div class="row"><button class="btn ghost" id="dNext" type="button" hidden></button></div>
+  </div>
+</section>
+
+<!-- 3 · decks -->
+<section class="layer" id="decks" data-i="3">
+  <div class="kicker" data-t="k3"></div>
+  <h2 data-h="h3"></h2>
+  <p class="lead" data-t="l3"></p>
+  <div class="decks" id="deckRow"></div>
+  <p class="note" data-t="n3"></p>
+</section>
+
+<!-- 4 · root cause -->
+<section class="layer" id="root-cause" data-i="4">
+  <div class="grid">
+    <div>
+      <div class="kicker" data-t="k4"></div>
+      <h2 data-h="h4"></h2>
+      <p class="lead" data-t="l4"></p>
+    </div>
+    <img src="/img/antsec.png" alt="The ANTSEC" style="width:min(260px,60%);justify-self:center;filter:drop-shadow(0 20px 40px rgba(242,199,0,.15))">
+  </div>
+  <div class="trail" id="trail" aria-label="Ant trail"></div>
+  <div class="secrets" id="secs"></div>
+  <div class="antlink">
+    <a class="btn ghost" href="https://cassiodeveloper.com.br/TheAnt/" target="_blank" rel="noopener" data-cta="discover_theant"><span data-t="antL"></span> →</a>
+  </div>
+  <details class="hints" id="hints">
+    <summary data-t="hT"></summary>
+    <ol id="hList"></ol>
+  </details>
+  <div class="cta" id="contact">
+    <h2 data-h="hc"></h2>
+    <p class="lead" data-t="lc"></p>
+    <div class="row">
+      <a class="btn red" href="mailto:cassio@cassiobp.com.br?subject=Codes%20%26%20Consequences%20%E2%80%94%20Session%20request" data-cta="discover_session" data-t="ctaA"></a>
+      <a class="btn ghost" href="mailto:cassio@cassiobp.com.br?subject=Codes%20%26%20Consequences%20%E2%80%94%20Event" data-cta="discover_event" data-t="ctaB"></a>
+      <a class="btn ghost" href="mailto:cassio@cassiobp.com.br?subject=Codes%20%26%20Consequences%20%E2%80%94%20Licensing" data-cta="discover_licensing" data-t="ctaC"></a>
+    </div>
+    <p class="note"><span data-t="nc"></span> <a href="mailto:cassio@cassiobp.com.br" data-cta="discover_mail" style="color:var(--gold)">cassio@cassiobp.com.br</a> · <a href="/" style="color:var(--ink)" data-t="home"></a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>© Codes &amp; Consequences. Created by Cássio Batista Pereira. All rights reserved.</span>
+  <button id="build" type="button">BUILD v1.0.0-rc · KNOWN ISSUES: HUMANS</button>
+  <button id="openTerm" type="button" aria-label="Open terminal">&gt;_</button>
+</footer>
+<nav class="rail" id="rail" aria-label="Layers"></nav>
+</div>
+
+<div id="term" hidden role="dialog" aria-label="Terminal">
+  <div class="bar"><span>guest@cc:~</span><button type="button" id="closeTerm" aria-label="Close">✕</button></div>
+  <div id="out"></div>
+  <form id="tf"><span style="color:var(--gold)">$</span><input id="ti" autocomplete="off" spellcheck="false" aria-label="Command"></form>
+</div>
+<div id="toast" role="status"></div>
+<div id="clear" hidden><div class="box">
+  <img src="/img/antsec.png" alt="">
+  <h2 style="margin-top:14px" data-h="hx"></h2>
+  <p class="lead" style="margin-inline:auto" data-t="lx"></p>
+  <div class="row" style="justify-content:center"><a class="btn red" href="mailto:cassio@cassiobp.com.br?subject=Codes%20%26%20Consequences%20%E2%80%94%20Clearance%20granted" data-cta="discover_clearance" data-t="ctaA"></a><button class="btn ghost" id="xClose" type="button" data-t="close"></button></div>
+</div></div>
+
+<script>
+{
+const T={
+en:{lang:'PT-BR',
+ layers:[['00','Perimeter'],['01','Ticket #0001'],['02','Dilemmas'],['03','Decks'],['04','Root cause']],
+ k0:'An Application Security board game',h0:'Every decision has <em>consequences.</em>',
+ l0:'One product. Limited resources. Countless consequences. Codes & Consequences puts your team in charge of a hospital system where security, deadlines, budget and the client all pull in different directions.',
+ b0:'Breach the perimeter',n0:'This page shows a little. The table shows the rest.',
+ k1:'Layer 01 · Contract',h1:'The hospital opened a ticket. <em>Priority: high.</em>',
+ l1:'Every game starts with an envelope. Inside: what the client wants, what you inherit and what you are about to accept.',
+ n1:'Break the seal. Integrity is a choice, too.',
+ lm:'From: Technology Board, Hospital ████ · To: Accredited vendors',
+ lp1:'The hospital needs to grow. Patients want to book from their phones, doctors want medical records anywhere, and finance wants to stop living in spreadsheets.',
+ lp2:'One condition is not up for negotiation: patient data cannot leak, the hospital cannot stop, and nobody can access what they shouldn\'t.',
+ lps:'P.S. The previous vendor also promised security.',
+ k2:'Layer 02 · Decisions',h2:'What would your team <em>sacrifice</em> to meet the deadline?',
+ l2:'Security is easy when time and money are unlimited. Here, they are not. Pick a side. The game keeps the receipt.',
+ dN:(i,n)=>`dilemma ${i}/${n}`,next:'Next dilemma',again:'Start over',
+ D:[['Release now or fix the vulnerability?','Ship it','Fix it first','The client applauds. For now.','The release slips. Someone upstairs noticed.'],
+    ['Invest in security or build another feature?','Security','Another feature','Nobody sees what didn\'t happen.','The demo looks great. The backlog looks back.'],
+    ['Accept the risk or delay the product?','Accept the risk','Delay the product','Risk accepted. Accepted risk is still risk.','The deadline moved. So did the client\'s mood.'],
+    ['Protect the architecture or reduce costs?','Protect it','Cut costs','Budget spent where nobody will thank you.','Cheaper today. Interest compounds.'],
+    ['Inform the client or contain the incident quietly?','Tell the client','Keep it quiet','Honesty logged. Trust is a long game.','Quiet now. Loud later?']],
+ logged:'decision.logged',cons:'consequence:',pending:'██████████ · revealed at the table',
+ done:'5 decisions logged. 5 consequences queued. You will only meet them when you play.',
+ k3:'Layer 03 · Decks',h3:'Some cards help. <em>Most</em> have plans for you.',
+ l3:'Features, threats and surprises arrive when you least want them. Flip one. You only get the headline.',
+ n3:'Card contents are classified until the box is opened.',
+ cards:[['/decks/threats','#C8302B','THREAT',['Vulnerable dependency','Exposed API','Credential theft','Missing logs','Supply chain attack','Insider threat']],
+        ['/decks/surprises','#1b1b1d','SURPRISE',['Budget cut','Audit','Key person leaves','Deadline moved up','Vendor failure','New integration']],
+        ['/decks/backlog','#F2C700','FEATURE',['Mobile scheduling','Medical records anywhere','Admin panel','Patient portal','Billing without spreadsheets','New login flow']]],
+ classified:'CLASSIFIED',flipAgain:'Flip again',
+ k4:'Layer 04 · Root cause',h4:'Did you check <em>every</em> layer?',
+ l4:'Meet The ANTSEC: six legs, zero shortcuts. Somewhere in this trail one ant is missing a leg. Find the bug. Then find the other secrets. There are five.',
+ S:['Find the bug','Need to know','Shell access','Leaked secret','Root cause'],
+ antL:'Meet The ANTSEC',hT:'Stuck? How to find the five secrets (spoilers)',
+ H:['<b>Find the bug.</b> In the ant trail above, look for the ant with only five legs. It is a grey one, number 30 of 48 counting row by row (on a wide screen: second row, 14th from the left). Click it.',
+    '<b>Need to know.</b> On the Ticket #0001 layer, click the redacted hospital name three times, before breaking the seal. Already broke it? Reload the page.',
+    '<b>Shell access.</b> Press the <code>`</code> key anywhere, or click <code>&gt;_</code> in the footer, to open the terminal.',
+    '<b>Leaked secret.</b> In the terminal, type <code>ls -a</code> and then <code>cat .env</code>.',
+    '<b>Root cause.</b> With the other four found, come back to this layer. Bonus commands: <code>git blame</code>, <code>sudo</code>, <code>rules</code> and <code>decode</code> with the trail in binary (gold ant = 1, grey ant = 0).'],
+ hc:'Ready to face the consequences?',lc:'Bring C&C to your team, your Security Champions program, your classroom or your event. Ask about sessions, availability and licensing.',
+ ctaA:'Request a session',home:'Back to the main page',ctaB:'Play at your event',ctaC:'Talk about licensing',nc:'Write to us for details.',
+ hx:'Clearance granted.',lx:'You opened every layer, checked every detail and found every secret. That is exactly the instinct this game trains. Now bring your team.',close:'Back to the page',
+ score:(n)=>`secrets <b>${n}</b>/5`,
+ t:{bug:'Bug found. Six legs would have been compliant.',hosp:'Need-to-know basis. You don\'t.',term:'Shell access granted. Type help.',env:'Secrets don\'t belong in .env. Neither do yours.',root:'Root cause found. It was a human. It\'s always a human.',seal:'INTEGRITY: BROKEN. You chose access over integrity.'},
+ hospTip:'ACCESS DENIED',build:'changelog: fixed 0 humans. known issues: humans.'},
+pt:{lang:'EN',
+ layers:[['00','Perímetro'],['01','Ticket #0001'],['02','Dilemas'],['03','Baralhos'],['04','Root cause']],
+ k0:'Um board game de Application Security',h0:'Toda decisão tem <em>consequências.</em>',
+ l0:'Um produto. Recursos limitados. Consequências sem fim. No Codes & Consequences o seu time assume um sistema hospitalar em que segurança, prazo, orçamento e cliente puxam cada um para um lado.',
+ b0:'Romper o perímetro',n0:'Esta página mostra um pouco. A mesa mostra o resto.',
+ k1:'Camada 01 · Contrato',h1:'O hospital abriu um chamado. <em>Prioridade: alta.</em>',
+ l1:'Toda partida começa com um envelope. Dentro: o que o cliente quer, o que vocês herdam e o que estão prestes a aceitar.',
+ n1:'Rompa o lacre. Integridade também é escolha.',
+ lm:'De: Diretoria de Tecnologia, Hospital ████ · Para: Fornecedores credenciados',
+ lp1:'O hospital precisa crescer. Pacientes querem agendar pelo celular, médicos querem o prontuário em qualquer lugar e o financeiro quer parar de usar planilha.',
+ lp2:'Uma condição não está em negociação: dados de pacientes não podem vazar, o hospital não pode parar e ninguém pode acessar o que não deveria.',
+ lps:'P.S. O fornecedor anterior também prometeu segurança.',
+ k2:'Camada 02 · Decisões',h2:'O que o seu time <em>sacrificaria</em> para bater o prazo?',
+ l2:'Segurança é fácil quando tempo e dinheiro são infinitos. Aqui, não são. Escolha um lado. O jogo guarda o recibo.',
+ dN:(i,n)=>`dilema ${i}/${n}`,next:'Próximo dilema',again:'Recomeçar',
+ D:[['Lançar agora ou corrigir a vulnerabilidade?','Lança','Corrige antes','O cliente aplaude. Por enquanto.','A entrega atrasou. Alguém lá em cima percebeu.'],
+    ['Investir em segurança ou em mais uma feature?','Segurança','Mais uma feature','Ninguém vê o que não aconteceu.','A demo ficou linda. O backlog ficou olhando.'],
+    ['Aceitar o risco ou atrasar o produto?','Aceita o risco','Atrasa o produto','Risco aceito. Risco aceito continua sendo risco.','O prazo mudou. O humor do cliente também.'],
+    ['Proteger a arquitetura ou cortar custos?','Protege','Corta custos','Orçamento gasto onde ninguém vai agradecer.','Mais barato hoje. Os juros vêm depois.'],
+    ['Avisar o cliente ou conter o incidente em silêncio?','Avisa o cliente','Fica quieto','Transparência registrada. Confiança é jogo longo.','Silêncio agora. Barulho depois?']],
+ logged:'decision.logged',cons:'consequência:',pending:'██████████ · revelada na mesa',
+ done:'5 decisões registradas. 5 consequências na fila. Você só conhece quando jogar.',
+ k3:'Camada 03 · Baralhos',h3:'Algumas cartas ajudam. <em>A maioria</em> tem planos para você.',
+ l3:'Features, ameaças e surpresas chegam quando você menos quer. Vire uma. Você só leva a manchete.',
+ n3:'O conteúdo das cartas é sigiloso até a caixa ser aberta.',
+ cards:[['/decks/threats','#C8302B','AMEAÇA',['Dependência vulnerável','API exposta','Roubo de credenciais','Ausência de logs','Ataque à cadeia de suprimentos','Insider threat']],
+        ['/decks/surprises','#1b1b1d','SURPRESA',['Corte de orçamento','Auditoria','Saída de profissional-chave','Prazo antecipado','Falha de fornecedor','Nova integração']],
+        ['/decks/backlog','#F2C700','FEATURE',['Agendamento pelo celular','Prontuário em qualquer lugar','Painel administrativo','Portal do paciente','Financeiro sem planilha','Novo fluxo de login']]],
+ classified:'SIGILOSO',flipAgain:'Virar de novo',
+ k4:'Camada 04 · Root cause',h4:'Você conferiu <em>todas</em> as camadas?',
+ l4:'Conheça The ANTSEC: seis pernas, zero atalhos. Em algum lugar desta trilha uma formiga está sem uma perna. Ache o bug. Depois ache os outros segredos. São cinco.',
+ S:['Ache o bug','Need to know','Acesso ao shell','Segredo vazado','Root cause'],
+ antL:'Conheça The ANTSEC',hT:'Travou? Como achar os cinco segredos (spoilers)',
+ H:['<b>Ache o bug.</b> Na trilha de formigas acima, procure a formiga com só cinco pernas. Ela é cinza, a de número 30 de 48 contando linha por linha (na tela larga: segunda linha, 14ª da esquerda). Clique nela.',
+    '<b>Need to know.</b> Na camada Ticket #0001, clique três vezes no nome tarjado do hospital, antes de romper o lacre. Já rompeu? Recarregue a página.',
+    '<b>Acesso ao shell.</b> Aperte a tecla <code>`</code> (crase) em qualquer lugar, ou clique em <code>&gt;_</code> no rodapé, para abrir o terminal.',
+    '<b>Segredo vazado.</b> No terminal, digite <code>ls -a</code> e depois <code>cat .env</code>.',
+    '<b>Root cause.</b> Com os outros quatro encontrados, volte para esta camada. Comandos bônus: <code>git blame</code>, <code>sudo</code>, <code>rules</code> e <code>decode</code> com a trilha em binário (formiga dourada = 1, cinza = 0).'],
+ hc:'Pronto para encarar as consequências?',lc:'Leve o C&C para o seu time, seu programa de Security Champions, sua sala de aula ou seu evento. Pergunte sobre sessões, disponibilidade e licenciamento.',
+ ctaA:'Solicitar uma sessão',home:'Voltar para a página principal',ctaB:'Jogar no seu evento',ctaC:'Falar sobre licenciamento',nc:'Escreva para saber os detalhes.',
+ hx:'Acesso liberado.',lx:'Você abriu todas as camadas, conferiu cada detalhe e achou todos os segredos. É exatamente esse instinto que o jogo treina. Agora traga o seu time.',close:'Voltar para a página',
+ score:(n)=>`segredos <b>${n}</b>/5`,
+ t:{bug:'Bug encontrado. Com seis pernas estaria em compliance.',hosp:'Need-to-know. Você não precisa.',term:'Acesso ao shell liberado. Digite help.',env:'Segredo não mora em .env. Nem o seu.',root:'Root cause encontrada. Foi um humano. Sempre é um humano.',seal:'INTEGRITY: BROKEN. Você escolheu acesso em vez de integridade.'},
+ hospTip:'ACESSO NEGADO',build:'changelog: 0 humanos corrigidos. known issues: humanos.'}
+};
+const KEYS=['bug','hosp','term','env','root'];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem('cc-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('cc-'+k,JSON.stringify(v))}catch(e){}}};
+const LS={get(){try{return localStorage.getItem('cc_lang')}catch(e){return null}},set(v){try{localStorage.setItem('cc_lang',v)}catch(e){}}};
+let lang=(new URLSearchParams(location.search).get('lang')||LS.get()||'en')==='pt'?'pt':'en';
+let found=new Set(store.get('found',[]));
+let cur=0, sealed=true, dI=0, picks=[];
+const ids=['perimeter','ticket','dilemmas','decks','root-cause'];
+const T0=Date.now();const seen=new Set();let lastLayerAt=Date.now(),nClicks=0,goSrc='load';
+const track=(ev,p)=>{try{if(typeof window.gtag==='function')window.gtag('event',ev,Object.assign({source_page:'discover',layer:ids[cur],language:lang,secrets_found:found.size,seconds_on_page:Math.round((Date.now()-T0)/1000)},p||{}))}catch(e){}};
+const L=()=>T[lang];
+
+const ant=(legs)=>`<svg viewBox="0 0 44 26" aria-hidden="true"><g fill="currentColor"><ellipse cx="9" cy="13" rx="8" ry="5.4"/><ellipse cx="22" cy="13" rx="4.4" ry="3.4"/><circle cx="32" cy="13" r="4"/></g><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M35 10 l4 -6 M35 16 l4 6"/>${legsPath(legs)}</g></svg>`;
+function legsPath(n){const top=['M18 11 l-4 -9','M22 10 l0 -9','M25 11 l5 -9'],bot=['M18 15 l-4 9','M22 16 l0 9','M25 15 l5 9'];const all=top.concat(bot);if(n===5)all.splice(5,1);return all.map(d=>`<path d="${d}"/>`).join('')}
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),3200)}
+function gain(k){if(found.has(k))return;found.add(k);store.set('found',[...found]);toast(L().t[k]);track('discover_secret_found',{secret:k,secret_order:found.size});renderSecrets();if(found.size===5)setTimeout(()=>{$('#clear').hidden=false;track('discover_clearance_granted')},1400)}
+function renderSecrets(){$('#score').innerHTML=L().score(found.size);$('#secs').innerHTML=KEYS.map((k,i)=>`<div class="sec ${found.has(k)?'got':''}">${found.has(k)?'✓ ':'○ '}${L().S[i]}</div>`).join('')}
+
+function paint(){
+  const d=L();document.documentElement.lang=lang==='pt'?'pt-BR':'en';
+  $$('[data-t]').forEach(e=>{const v=d[e.dataset.t];if(typeof v==='string')e.textContent=v});
+  $$('[data-h]').forEach(e=>{e.innerHTML=d[e.dataset.h]});
+  $('#lang').textContent=d.lang;
+  $('#rail').innerHTML=d.layers.map((l,i)=>`<button type="button" data-go="${i}" ${i===cur?'aria-current="true"':''}><small>${l[0]}</small>${l[1]}</button>`).join('');
+  $('#hosp').title=d.hospTip;
+  $('#vTicket').src=`/media/cc-ticket-0001-${lang==='pt'?'pt':'en'}.mp4`;
+  renderSecrets();renderDil();renderDecks();$('#hList').innerHTML=d.H.map(x=>`<li>${x}</li>`).join('');
+}
+function go(i,push=true){
+  const prev=cur, nx=Math.max(0,Math.min(4,i));
+  if(seen.size&&nx!==prev)track('discover_layer_time',{layer:ids[prev],seconds:Math.round((Date.now()-lastLayerAt)/1000)});
+  lastLayerAt=Date.now();
+  cur=nx;
+  $$('section.layer').forEach((s,j)=>s.classList.toggle('on',j===cur));
+  $$('#rail button').forEach((b,j)=>j===cur?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
+  if(push&&location.hash!=='#'+ids[cur])history.replaceState(null,'','#'+ids[cur]);
+  window.scrollTo({top:0,behavior:'smooth'});
+  const v=$('#vBox');if(cur===0){v.play&&v.play().catch(()=>{})}else v.pause();
+  if(cur===4&&found.size>=4&&!found.has('root'))gain('root');
+  if(!(seen.size&&prev===cur)){track('discover_layer_view',{layer_index:cur,first_time:!seen.has(cur),nav_source:goSrc});seen.add(cur)}
+  goSrc='hash';
+}
+function fromHash(){const h=location.hash.slice(1);const i=ids.indexOf(h);if(h==='contact'){go(4,false);setTimeout(()=>$('#contact').scrollIntoView({behavior:'smooth'}),60)}else if(i>=0)go(i,false)}
+
+/* ticket */
+$('#seal').addEventListener('click',()=>{
+  if(!sealed)return;sealed=false;toast(L().t.seal);track('discover_seal_broken',{hospital_clicks_before:hc});
+  $('#env').hidden=true;$('#tFilm').hidden=false;const v=$('#vTicket');v.currentTime=0;v.play().catch(()=>{});
+  v.onended=()=>{track('discover_ticket_letter_shown');$('#letter').hidden=false;$('#status').textContent='IN PROGRESS'};
+  setTimeout(()=>{$('#letter').hidden=false},14000);
+});
+let hc=0;$('#hosp').addEventListener('click',()=>{++hc;track('discover_redacted_click',{click_count:hc});if(hc>=3)gain('hosp');else toast(L().hospTip)});
+
+/* dilemmas */
+function renderDil(){
+  const d=L(),n=d.D.length;$('#dS').innerHTML=d.D.map((_,i)=>`<i class="${i<picks.length?'done':''}"></i>`).join('');
+  if(dI>=n){$('#dN').textContent='';$('#dQ').textContent=d.done;$('#dO').innerHTML='';$('#dL').innerHTML='';$('#dNext').hidden=false;$('#dNext').textContent=d.again;return}
+  const q=d.D[dI],p=picks[dI];
+  $('#dN').textContent=d.dN(dI+1,n);$('#dQ').textContent=q[0];
+  $('#dO').innerHTML=[1,2].map(k=>`<button class="opt" type="button" data-k="${k}" aria-pressed="${p===k}">${q[k]}</button>`).join('');
+  $('#dL').innerHTML=p?`<div class="ok">&gt; ${d.logged}("${q[p]}")</div><div>&gt; ${q[p+2]}</div><div class="bad">&gt; ${d.cons} ${d.pending}</div>`:'';
+  $('#dNext').hidden=!p;$('#dNext').textContent=d.next;
+}
+$('#dO').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||picks[dI])return;picks[dI]=+b.dataset.k;const q=T.en.D[dI];track('discover_dilemma_answer',{dilemma_index:dI+1,dilemma:q[0],choice_index:picks[dI],choice:q[picks[dI]]});if(picks.filter(Boolean).length===T.en.D.length)track('discover_dilemmas_complete',{choices:picks.join('')});renderDil()});
+$('#dNext').addEventListener('click',()=>{if(dI>=L().D.length){track('discover_dilemmas_restart');dI=0;picks=[]}else{dI++;track('discover_dilemma_next',{to:dI+1})}renderDil()});
+
+/* decks */
+const draw=[0,0,0];
+function renderDecks(){
+  const d=L();
+  $('#deckRow').innerHTML=d.cards.map((c,i)=>`<button class="card" type="button" data-i="${i}" aria-label="${c[0]}"><div class="in">
+   <div class="face back"><img src="/img/logo-dark.png" alt=""><span>${c[0]}</span></div>
+   <div class="face front"><div class="band" style="background:${c[1]}${c[1]==='#1b1b1d'?';border-bottom:3px solid #C8302B':''}${c[1]==='#F2C700'?';color:#0A0A09':''}">${c[2]}</div>
+   <h4>${c[3][draw[i]%c[3].length]}</h4><div class="bars"><i style="width:92%"></i><i style="width:78%"></i><i style="width:85%"></i><i style="width:40%"></i></div>
+   <div class="bars" style="margin-top:10px"><i style="width:66%;opacity:.25"></i><i style="width:52%;opacity:.25"></i></div>
+   <span class="stamp">${d.classified}</span></div></div></button>`).join('');
+}
+$('#deckRow').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const i=+c.dataset.i;
+  if(c.classList.contains('flip')){c.classList.remove('flip');track('discover_card_flip_back',{deck:T.en.cards[i][0]});setTimeout(()=>{draw[i]++;const h=c.querySelector('h4');h.textContent=L().cards[i][3][draw[i]%L().cards[i][3].length]},450)}
+  else{c.classList.add('flip');track('discover_card_flip',{deck:T.en.cards[i][0],card:T.en.cards[i][3][draw[i]%T.en.cards[i][3].length],draw_number:draw[i]+1})}});
+
+/* trail: ANTSEC in binary, one ant with five legs */
+const bits=[...'ANTSEC'].map(ch=>ch.charCodeAt(0).toString(2).padStart(8,'0')).join('');
+const BUG=29;
+$('#trail').innerHTML=[...bits].map((b,i)=>`<button type="button" class="ant b${b}" data-i="${i}" aria-label="ant ${i+1}">${ant(i===BUG?5:6)}</button>`).join('');
+$('#trail').addEventListener('click',e=>{const a=e.target.closest('.ant');if(!a)return;const n=+a.dataset.i;track('discover_ant_click',{ant_index:n+1,is_bug:n===BUG,bit:bits[n]});if(n===BUG){a.classList.add('found');gain('bug')}});
+
+/* terminal */
+const out=$('#out');
+const files={'README.md':{en:'# Codes & Consequences\nYou make the decisions. The game delivers the consequences.\nRules: not in this repo. Try the table.',pt:'# Codes & Consequences\nVocê toma as decisões. O jogo entrega as consequências.\nRegras: não estão neste repositório. Tente a mesa.'},
+ 'ticket-0001.txt':{en:'STATUS [x] OPEN [ ] IN PROGRESS [ ] CLOSED',pt:'STATUS [x] OPEN [ ] IN PROGRESS [ ] CLOSED'},
+ '.env':{en:'ANTSEC_KEY=██████████████\nHOSPITAL_NAME=████████',pt:'ANTSEC_KEY=██████████████\nHOSPITAL_NAME=████████'}};
+function say(s){out.textContent+=s+'\n';out.scrollTop=out.scrollHeight}
+function run(c){
+  const [cmd,...a]=c.trim().split(/\s+/);const pt=lang==='pt';
+  const H={
+   help:()=>say('help  ls  cat <file>  whoami  decode <bits>  sudo  git blame  rules  clear  exit'),
+   ls:()=>say(a.includes('-a')||a.includes('-la')?'.  ..  .env  README.md  ticket-0001.txt  decks/':'README.md  ticket-0001.txt  decks/'),
+   cat:()=>{const f=a[0];if(!f)return say('cat: ?');if(f.startsWith('decks'))return say(pt?'cat: permissão negada (abra a caixa)':'cat: permission denied (open the box)');const v=files[f];if(!v)return say(`cat: ${f}: No such file`);say(v[lang]);if(f==='.env')gain('env')},
+   whoami:()=>say(pt?'guest · nível de acesso: curioso':'guest · clearance: curious'),
+   decode:()=>{const s=a.join('').replace(/[^01]/g,'');if(s.length<8)return say('decode: 01000001...');say(s.match(/.{8}/g).map(x=>String.fromCharCode(parseInt(x,2))).join(''))},
+   sudo:()=>say(pt?'guest não está no arquivo sudoers. Este incidente será reportado.':'guest is not in the sudoers file. This incident will be reported.'),
+   git:()=>say(a[0]==='blame'?(pt?'fornecedor-anterior  "temporário, depois a gente arruma"  (há 7 anos)':'previous-vendor  "temporary, will fix later"  (7 years ago)'):'git: try git blame'),
+   rules:()=>say(pt?'403 Forbidden. As regras ficam para a mesa.':'403 Forbidden. The rules stay at the table.'),
+   clear:()=>{out.textContent=''},exit:()=>closeT(),
+  };
+  const known=!!H[cmd];track('discover_terminal_command',{command:known?cmd:'unknown',arg:known&&['cat','ls','git'].includes(cmd)?(a[0]||'').slice(0,20):'',is_known:known});
+  say('$ '+c);(H[cmd]||(()=>say(`${cmd}: command not found`)))();
+}
+function openT(src){if($('#term').hidden)track('discover_terminal_open',{via:src||'button'});$('#term').hidden=false;if(!out.textContent)say(pt()?'C&C shell · digite help':'C&C shell · type help');$('#ti').focus();gain('term')}
+function closeT(){if(!$('#term').hidden)track('discover_terminal_close');$('#term').hidden=true}
+const pt=()=>lang==='pt';
+$('#openTerm').addEventListener('click',()=>openT('footer'));$('#closeTerm').addEventListener('click',closeT);
+$('#tf').addEventListener('submit',e=>{e.preventDefault();const v=$('#ti').value;$('#ti').value='';if(v.trim())run(v)});
+$('#build').addEventListener('click',()=>{track('discover_build_click');toast(L().build)});
+
+/* nav + global */
+document.addEventListener('click',e=>{
+  nClicks++;
+  const el=e.target.closest('a,button,summary,video,input,.redact,.film,.env,.paper,.dil,.trail,.sec,header,footer,nav')||e.target;
+  const kind=el.matches('a')?'link':el.matches('button')?'button':el.matches('summary')?'summary':el.matches('video,.film')?'video':el.matches('.redact')?'redacted':(el.className&&typeof el.className==='string'?el.className.split(' ')[0]:el.tagName.toLowerCase());
+  const txt=(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim();
+  const label=((el.getAttribute&&(el.getAttribute('aria-label')||el.dataset.cta))||(/[A-Za-zÀ-ú0-9]/.test(txt)?txt:'')||el.id||'').slice(0,80);
+  track('discover_click',{element_type:kind,element_label:label,element_id:el.id||'',click_number:nClicks,x_pct:Math.round(e.clientX/innerWidth*100),y_pct:Math.round(e.clientY/innerHeight*100)});
+  const a=e.target.closest('a[href]');if(a){const h=a.getAttribute('href');if(/^https?:/.test(h)&&!h.includes(location.host))track('discover_outbound_click',{link_url:h,link_text:(a.textContent||'').trim().slice(0,80)});if(h.startsWith('mailto:'))track('discover_email_click',{link_url:h.split('?')[0]})}
+  const g=e.target.closest('[data-go]');if(g){goSrc=g.closest('#rail')?'rail':'button';go(+g.dataset.go)}const c=e.target.closest('[data-cta]');if(c){track('cta_click',{cta_id:c.dataset.cta,cta_text:(c.textContent||'').trim(),language:document.documentElement.lang,is_mailto:(c.getAttribute('href')||'').startsWith('mailto:')})}});
+$('#lang').addEventListener('click',()=>{lang=lang==='pt'?'en':'pt';LS.set(lang);paint();track('language_switch',{language:lang});if(!$('#term').hidden)say(pt()?'idioma: pt-BR':'language: en')});
+$('#hints').addEventListener('toggle',()=>track($('#hints').open?'discover_hints_open':'discover_hints_close'));
+$('#xClose').addEventListener('click',()=>{track('discover_clearance_close');$('#clear').hidden=true});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){track('discover_key',{key:'Escape'});closeT();$('#clear').hidden=true;return}if(e.target.closest('input'))return;
+  if(e.key==='ArrowRight'){goSrc='arrow_key';go(cur+1)}if(e.key==='ArrowLeft'){goSrc='arrow_key';go(cur-1)}if(e.key==='`'||e.key==='~'){e.preventDefault();track('discover_key',{key:'backtick'});openT('backtick')}});
+[['#vBox','unboxing'],['#vTicket','ticket']].forEach(([sel,name])=>{const v=$(sel);const marks=new Set();
+  v.addEventListener('play',()=>track('discover_video_play',{video:name}));
+  let lastT=0;v.addEventListener('timeupdate',()=>{if(!v.duration)return;if(v.currentTime<lastT-1&&lastT/v.duration>.9){track('discover_video_complete',{video:name,looped:true});marks.clear()}lastT=v.currentTime;const pc=Math.floor(v.currentTime/v.duration*4)*25;if(pc>0&&pc<100&&!marks.has(pc)){marks.add(pc);track('discover_video_progress',{video:name,percent:pc})}});
+  v.addEventListener('ended',()=>track('discover_video_complete',{video:name}));});
+document.addEventListener('copy',()=>track('discover_copy',{text_length:String(getSelection()).length}));
+let summarySent=false;
+const sendSummary=()=>{if(summarySent)return;summarySent=true;
+  track('discover_layer_time',{layer:ids[cur],seconds:Math.round((Date.now()-lastLayerAt)/1000),transport_type:'beacon'});
+  track('discover_session_summary',{layers_seen:seen.size,secrets:[...found].join(','),dilemmas_answered:picks.filter(Boolean).length,total_clicks:nClicks,seal_broken:!sealed,transport_type:'beacon'})};
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')sendSummary()});addEventListener('pagehide',sendSummary);
+addEventListener('hashchange',fromHash);
+paint();go(0,false);fromHash();
+console.log('%cCodes & Consequences','font:700 20px Georgia;color:#F2C700');
+console.log(lang==='pt'?'Olhando o console? Bom sinal. Experimente a tecla ` (crase).':'Reading the console? Good instinct. Try the ` key.');
+}
+</script>
+</body>
+</html>

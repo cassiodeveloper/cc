@@ -1,4 +1,4 @@
-/* Codes & Consequences — PT-BR dictionary.
+/* Codes & Consequences · PT-BR dictionary.
    English lives inline in index.html (SEO + no-JS default); this file only
    carries the overrides. Keys match [data-i18n] attributes.
    Translations are written to sound native, not to track the English clause
@@ -14,9 +14,11 @@ window.CC_I18N = {
 		"nav.decisions": "Decisões",
 		"nav.learn": "O que se aprende",
 		"nav.audience": "Para quem é",
+		"nav.experience": "Experiência",
 		"nav.usecases": "Formatos",
 		"nav.creator": "O criador",
 		"nav.faq": "FAQ",
+		"nav.discover": "Descubra",
 		"nav.cta": "Leve o C&C para o seu time",
 
 		"hero.kicker": "Serious game · Application Security · DevSecOps",
@@ -26,20 +28,20 @@ window.CC_I18N = {
 		"hero.cta1": "Leve o C&C para o seu time",
 		"hero.cta2": "Fale com o criador",
 		"hero.note": "Sessões, workshops e licenciamento são combinados diretamente. Consulte a disponibilidade.",
-		"hero.card1": "Requisito",
+		"hero.card1": "Feature",
 		"hero.card2": "Ameaça",
 		"hero.card3": "Surpresa",
 
 		"game.kicker": "O Jogo",
 		"game.h2": "Seu time domina a teoria. Deixe que ele encare as consequências.",
 		"game.p1": "O C&C simula o desenvolvimento de um produto digital dentro de uma empresa. O time precisa entregar um sistema equilibrando velocidade, investimento em segurança, requisitos de negócio, arquitetura, qualidade, custo e risco.",
-		"game.p2": "Economizar em segurança pode acelerar a entrega — e trazer junto vulnerabilidades, incidentes e confiança perdida. Investir demais em controles sem olhar para o negócio pode proteger muito bem um produto que chega tarde demais.",
+		"game.p2": "Economizar em segurança pode acelerar a entrega e trazer junto vulnerabilidades, incidentes e confiança perdida. Investir demais em controles sem olhar para o negócio pode proteger muito bem um produto que chega tarde demais.",
 		"game.pull": "Não existe linha perfeita. É exatamente esse o ponto.",
-		"game.p3": "Segurança não acontece isolada. Ela é decidida na arquitetura, nos requisitos, no prazo, no orçamento e nas conversas que o time tem — ou evita.",
+		"game.p3": "Segurança não acontece isolada. Ela é decidida na arquitetura, nos requisitos, no prazo, no orçamento e nas conversas que o time tem ou evita.",
 
 		"mission.kicker": "Sua Missão",
 		"mission.h2": "Construa um sistema hospitalar. Sem quebrar o hospital.",
-		"mission.p1": "Os jogadores assumem um produto digital na área da saúde — aplicação web e mobile, APIs, dados de pacientes, autenticação, integrações, funcionalidades administrativas e a infraestrutura por baixo de tudo.",
+		"mission.p1": "O primeiro cliente é um hospital. Os jogadores assumem o produto digital dele: aplicação web e mobile, APIs, dados de pacientes, autenticação, integrações, funcionalidades administrativas e a infraestrutura por baixo de tudo. E um sistema legado que ninguém quer tocar.",
 		"mission.p2": "O contexto eleva o risco. As consequências não caem em um placar; caem em pessoas.",
 		"mission.s1": "Privacidade do paciente",
 		"mission.s2": "Integridade dos dados",
@@ -47,7 +49,7 @@ window.CC_I18N = {
 		"mission.s4": "Operação do hospital",
 		"mission.s5": "Confiança dos usuários",
 		"mission.s6": "Continuidade do negócio",
-		"mission.p3": "Ninguém está juntando pontos aqui. Vocês estão construindo um sistema que precisa funcionar, ser entregue e continuar seguro — sem quebrar a empresa nem perder o cliente no caminho.",
+		"mission.p3": "Ninguém está juntando pontos aqui. Vocês estão construindo um sistema que precisa funcionar, ser entregue e continuar seguro, sem quebrar a empresa nem perder o cliente no caminho.",
 
 		"dec.kicker": "Decisões",
 		"dec.h2": "Segurança é fácil quando tempo e dinheiro são infinitos. Aqui, não são.",
@@ -61,25 +63,25 @@ window.CC_I18N = {
 
 		"ins.kicker": "Dentro do Jogo",
 		"ins.h2": "Um produto. Recursos limitados. Consequências incontáveis.",
-		"ins.t1h": "Cartas de requisito",
-		"ins.t1p": "Demandas funcionais, não funcionais, de segurança, de arquitetura, regulatórias e operacionais — todas disputando o mesmo orçamento.",
+		"ins.t1h": "Cartas de Feature",
+		"ins.t1p": "O que o cliente pediu. Demandas funcionais, de segurança, de arquitetura, regulatórias e operacionais, todas disputando o mesmo orçamento.",
 		"ins.t2h": "Cartas de ameaça",
 		"ins.t2p": "Roubo de credenciais, vazamento de dados, falha de autenticação, API exposta, dependência vulnerável, ataque à cadeia de suprimentos, insider threat, ransomware.",
 		"ins.t3h": "Cartas surpresa",
 		"ins.t3p": "Corte de orçamento, mudança de prioridade, a saída de alguém essencial, uma auditoria, a falha de um fornecedor, um incidente em produção, uma vulnerabilidade crítica descoberta tarde.",
 		"ins.t4h": "Investimentos em segurança",
-		"ins.t4p": "Threat Modeling, code review, SAST, DAST, SCA, gestão de segredos, logging, hardening, segurança de APIs, treinamento, Security Champions, resposta a incidentes.",
-		"ins.veil": "O tabuleiro, as regras e os baralhos completos se revelam na mesa.",
+		"ins.t4p": "Controle custa dinheiro e demora para se pagar. Quais, quando e do que abrir mão para bancar cada um é onde a mesa mais discute.",
+		"ins.veil": "Tem também um baralho de aprendizado para o debrief. O tabuleiro, as regras e os baralhos completos ficam para a mesa.",
 		"ins.veilcta": "Pergunte sobre uma sessão →",
 
 		"learn.kicker": "O que os times aprendem",
 		"learn.h2": "Aprenda segurança tomando decisões.",
 		"learn.t1h": "Segurança exige priorização",
-		"learn.t1p": "Nem todo risco pode ser tratado agora. O time pratica escolher onde colocar recursos limitados — e defender a escolha.",
+		"learn.t1p": "Nem todo risco pode ser tratado agora. O time pratica escolher onde colocar recursos limitados e defender a escolha.",
 		"learn.t2h": "Decisão técnica é decisão de negócio",
 		"learn.t2p": "Arquitetura, atalhos e dívida técnica voltam depois em forma de orçamento, reputação e confiança do cliente.",
 		"learn.t3h": "O risco deixa de ser abstrato",
-		"learn.t3p": "Os participantes discutem aceitar, tratar e transferir risco — e depois convivem com o que escolheram.",
+		"learn.t3p": "Os participantes discutem aceitar, tratar e transferir risco, e depois convivem com o que escolheram.",
 		"learn.t4h": "O momento importa",
 		"learn.t4p": "Um controle aplicado tarde custa mais do que o mesmo controle aplicado na hora certa. O jogo deixa isso visível.",
 		"learn.t5h": "Comunicação evita consequência",
@@ -89,7 +91,7 @@ window.CC_I18N = {
 
 		"who.kicker": "Para quem é",
 		"who.h2": "Feito para quem vai conviver com a decisão.",
-		"who.note": "Não é preciso ser especialista em segurança. Mesas mistas funcionam melhor — é ali que mora a discussão.",
+		"who.note": "Não é preciso ser especialista em segurança. Mesas mistas funcionam melhor. É ali que mora a discussão.",
 		"who.g1h": "Engenharia",
 		"who.g1p": "Desenvolvedores, arquitetos de software, tech leads, engineering managers",
 		"who.g2h": "Segurança",
@@ -119,7 +121,7 @@ window.CC_I18N = {
 		"why.i1h": "Criado por quem vive de AppSec",
 		"why.i1p": "Nasce da prática real com segurança de aplicações, engenharia de software, DevSecOps e programas corporativos.",
 		"why.i2h": "Segurança dentro do negócio",
-		"why.i2p": "Os participantes equilibram segurança com prazo, orçamento, qualidade e satisfação do cliente — como acontece de verdade.",
+		"why.i2p": "Os participantes equilibram segurança com prazo, orçamento, qualidade e satisfação do cliente, como acontece de verdade.",
 		"why.i3h": "Consequências visíveis",
 		"why.i3p": "Cada escolha muda o estado da partida. Nada fica teórico por muito tempo.",
 		"why.i4h": "Colaborativo por natureza",
@@ -135,9 +137,9 @@ window.CC_I18N = {
 
 		"cre.kicker": "Sobre o criador",
 		"cre.h2": "Cássio Batista Pereira",
-		"cre.p1": "Especialista em Application Security, professor, escritor, podcaster e palestrante, com cerca de duas décadas em tecnologia e segurança — e uma trajetória anterior em desenvolvimento e arquitetura de software.",
+		"cre.p1": "Especialista em Application Security, professor, escritor, podcaster e palestrante, com cerca de duas décadas em tecnologia e segurança, e uma trajetória anterior em desenvolvimento e arquitetura de software.",
 		"cre.p2": "Atua em Application Security, Desenvolvimento Seguro, DevSecOps, Threat Modeling, programas de Security Champions, gestão de vulnerabilidades e educação e conscientização em segurança. Cria treinamentos, iniciativas e produtos que aproximam segurança, desenvolvimento e negócio.",
-		"cre.p3": "O C&C sai dessa prática. O jogo é feito das decisões que ele viu times acertarem — e errarem.",
+		"cre.p3": "O C&C sai dessa prática. O jogo é feito das decisões que ele viu times acertarem, e errarem.",
 		"cre.link": "cassiodeveloper.com.br →",
 
 		"faq.kicker": "FAQ",
@@ -158,6 +160,14 @@ window.CC_I18N = {
 		"faq.a7": "Modelos de licença e assinatura podem ser oferecidos a empresas e parceiros. Fale com a gente sobre licenciamento.",
 		"faq.q8": "O jogo é personalizável?",
 		"faq.a8": "As sessões e a facilitação podem ser adaptadas a diferentes públicos e contextos de negócio. Conte o que você tem em mente.",
+
+		"exp.kicker": "A Experiência",
+		"exp.h2": "Toda decisão tem consequências. Inclusive abrir esta caixa.",
+		"exp.p": "O jogo começa antes da primeira jogada. Uma caixa lacrada, um selo numerado e um chamado de um hospital que precisa do seu time. O que vem depois fica na mesa.",
+		"exp.f1": "Camada por camada. O lacre só rompe uma vez.",
+		"exp.f2": "Ticket #0001. Prioridade: alta. Status: aberto.",
+		"exp.veil": "Cinco camadas. Cinco segredos. Nenhuma regra revelada.",
+		"exp.cta": "Descubra o que tem dentro →",
 
 		"cta.kicker": "Contato",
 		"cta.h2": "Pronto para encarar as consequências?",
