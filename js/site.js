@@ -147,7 +147,7 @@
 		var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 		if (!reduce) {
 			var targets = document.querySelectorAll(
-				".sec__head, .sec__intro, .sec__body, .tile, .why li, .dilemmas li, .cta__inner > *"
+				".sec__head, .sec__intro, .sec__body, .tile, .why li, .dilemmas li, .cta__inner > *, .partner__copy, .rb"
 			);
 			targets.forEach(function (el) { el.classList.add("reveal"); });
 
@@ -178,6 +178,13 @@
 				language: document.documentElement.getAttribute("lang"),
 				is_mailto: href.indexOf("mailto:") === 0
 			});
+			// Partner interest gets its own event so it can be a GA conversion.
+			if (/partner/.test(el.getAttribute("data-cta") || "")) {
+				track("cta_partner", {
+					cta_id: el.getAttribute("data-cta"),
+					language: document.documentElement.getAttribute("lang")
+				});
+			}
 		});
 	});
 

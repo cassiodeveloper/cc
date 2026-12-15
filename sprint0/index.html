@@ -165,6 +165,9 @@ a{color:inherit}
 .root{margin-top:3rem;padding:2rem;border:1px solid var(--gold);background:linear-gradient(135deg,rgba(242,199,0,.08),transparent)}
 .root h3{font-size:clamp(1.6rem,3.4vw,2.6rem)}
 .root .p{margin-top:.8rem}
+.root__par{margin-top:1.4rem;font-size:.9rem;color:var(--dim)}
+.root__par a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(242,199,0,.35)}
+.root__par a:hover{border-color:var(--gold)}
 .cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem}
 .foot{padding:2.5rem var(--gut);border-top:1px solid var(--line);color:var(--faint);font-size:.82rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .foot img{height:22px;opacity:.7}
@@ -352,6 +355,7 @@ a{color:inherit}
     <a class="btn btn--ghost" href="/discover/" data-k="root.cta2" data-cta="sprint0_discover">Keep digging</a>
     <button class="btn btn--ghost" type="button" id="replay" data-k="root.cta3" data-ev="replay">Play the sprint again</button>
    </div>
+   <p class="root__par"><span data-k="root.par">Consultancy or service provider? Bring the game into your practice.</span> <a href="mailto:cassio@cassiobp.com.br?subject=Codes%20%26%20Consequences%20%E2%80%94%20Partnership%20%2F%20Runbook" data-cta="sprint0_partner" data-k="root.cta5">Become a partner →</a></p>
   </div>
  </div>
 </section>
@@ -392,7 +396,7 @@ const T={
   'rev.empty':'Você ainda não decidiu nada. Isso também é uma decisão.',
   'root.k':'Root cause','root.h':'Você toma as decisões. O jogo entrega as consequências.',
   'root.p':'Isso foi uma amostra, não o jogo. Na mesa, o time enfrenta a sprint inteira junto: requisitos, ameaças, surpresas, orçamento e um cliente que não tira o olho. Para workshops corporativos, programas de Security Champions, universidades e eventos.',
-  'root.cta1':'Leve o C&C para o seu time','root.cta4':'Falar sobre licenciamento','root.cta2':'Continue cavando','root.cta3':'Jogar a sprint de novo'
+  'root.cta1':'Leve o C&C para o seu time','root.cta4':'Falar sobre licenciamento','root.cta2':'Continue cavando','root.cta3':'Jogar a sprint de novo','root.par':'Consultoria ou prestador de serviço? Leve o jogo para a sua prática.','root.cta5':'Quero ser parceiro →'
  }
 };
 let lang=new URLSearchParams(location.search).get('lang')==='pt'||localStorage.getItem('cc_lang')==='pt'?'pt':'en';
@@ -494,7 +498,7 @@ document.addEventListener('click',e=>{
   track('sprint0_decision',{dilemma:d.id,option:j});
   return;
  }
- const cta=e.target.closest('[data-cta]'); if(cta){const h=cta.getAttribute('href')||'';track('cta_click',{cta_id:cta.dataset.cta,cta_text:(cta.textContent||'').trim(),is_mailto:h.indexOf('mailto:')===0,decisions_made:Object.keys(picks).length});}
+ const cta=e.target.closest('[data-cta]'); if(cta){const h=cta.getAttribute('href')||'';track('cta_click',{cta_id:cta.dataset.cta,cta_text:(cta.textContent||'').trim(),is_mailto:h.indexOf('mailto:')===0,decisions_made:Object.keys(picks).length});if(/partner/.test(cta.dataset.cta))track('cta_partner',{cta_id:cta.dataset.cta});}
  const ev=e.target.closest('[data-ev]'); if(ev) track('sprint0_'+ev.dataset.ev);
 });
 $('replay').addEventListener('click',()=>{for(const k in picks) delete picks[k]; S={...S0}; paintHUD(); renderDilemmas(); renderReview(); $('build').scrollIntoView({behavior:RM?'auto':'smooth'});});
